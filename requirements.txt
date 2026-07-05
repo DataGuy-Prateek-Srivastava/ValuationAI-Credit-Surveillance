@@ -1,0 +1,12 @@
+pandas
+numpy
+beautifulsoup4
+yfinance
+streamlit
+jinja2
+playwright
+python-dotenv
+google-genai
+google-adk
+pytest
+pytest-asyncio

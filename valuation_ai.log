@@ -1,0 +1,907 @@
+2026-07-04 18:50:54,354 [INFO] (agent_workflow.py:70) - clean_environment_api_keys: Both GOOGLE_API_KEY and GEMINI_API_KEY were set. Cleared GOOGLE_API_KEY to prioritize GEMINI_API_KEY.
+2026-07-04 18:50:56,480 [INFO] (agent_workflow.py:883) - supervisor_node: Initiating sector profiling & cache lookup for symbol: TCS
+2026-07-04 18:50:57,871 [INFO] (agent_workflow.py:113) - Cache MISS for key 'company:TCS:appraisal'
+2026-07-04 18:50:57,878 [INFO] (agent_workflow.py:113) - Cache MISS for key 'macro:india_10y_gsec'
+2026-07-04 18:50:57,886 [INFO] (agent_workflow.py:178) - fetch_gsec_yield_with_search: Running search query: India 10-Year Government Bond Yield live price moneycontrol
+2026-07-04 18:50:58,412 [INFO] (agent_workflow.py:183) - fetch_gsec_yield_with_search: Extracted yield from search snippet: 0.0712
+2026-07-04 18:50:58,439 [INFO] (agent_workflow.py:130) - Cache WRITE for key 'macro:india_10y_gsec'
+2026-07-04 18:50:58,462 [INFO] (agent_workflow.py:113) - Cache MISS for key 'macro:india_erp'
+2026-07-04 18:50:58,464 [INFO] (agent_workflow.py:276) - fetch_erp_with_search: Running search query: India baseline equity risk premium ERP Damodaran
+2026-07-04 18:50:58,960 [INFO] (agent_workflow.py:281) - fetch_erp_with_search: Extracted ERP from search snippet: 0.0550
+2026-07-04 18:50:58,978 [INFO] (agent_workflow.py:130) - Cache WRITE for key 'macro:india_erp'
+2026-07-04 18:50:59,006 [INFO] (agent_workflow.py:113) - Cache MISS for key 'macro:brent_crude_30d_shift'
+2026-07-04 18:50:59,011 [INFO] (agent_workflow.py:225) - fetch_brent_crude_shift: Fetching Brent Crude index shift via Google Search (No yfinance)...
+2026-07-04 18:50:59,670 [INFO] (agent_workflow.py:232) - fetch_brent_crude_shift: Extracted Brent Crude shift: 5.60%
+2026-07-04 18:50:59,689 [INFO] (agent_workflow.py:130) - Cache WRITE for key 'macro:brent_crude_30d_shift'
+2026-07-04 18:50:59,689 [INFO] (agent_workflow.py:930) - supervisor_node: Harvesting raw Screener elements for guardrail sector check...
+2026-07-04 18:50:59,696 [INFO] (agent_workflow.py:511) - fetch_screener_data: Initializing Screener harvesting for symbol: TCS (sessionid: None)
+2026-07-04 18:50:59,696 [INFO] (agent_workflow.py:524) - fetch_screener_data: Requesting consolidated page: https://www.screener.in/company/TCS/consolidated/
+2026-07-04 18:51:00,292 [INFO] (agent_workflow.py:543) - fetch_screener_data: Successfully fetched page (length=233484). Parsing HTML...
+2026-07-04 18:51:00,502 [INFO] (agent_workflow.py:788) - fetch_screener_data: peers_table found=False, peers parsed=0
+2026-07-04 18:51:00,893 [INFO] (agent_workflow.py:489) - fetch_tickertape_info: TickerTape resolved info for symbol: TCS
+2026-07-04 18:51:01,393 [INFO] (agent_workflow.py:964) - supervisor_node: Guardrail check metadata text:  Information Technology Computers - Software TCS Ltd Information Technology Computers - Software & Consulting Tata Consultancy Services Ltd   
+2026-07-04 18:51:01,393 [INFO] (agent_workflow.py:998) - Programmatic Routing Filter hit: Hardcoding 'tech_services' route and skipping classification agent.
+2026-07-04 18:51:01,398 [INFO] (agent_workflow.py:1067) - supervisor_node: Completed. Sector Type: tech_services, Route: tech_services, Years Horizon: 5, perpetuity_growth_rate: 0.0393
+2026-07-04 18:51:01,405 [INFO] (agent_workflow.py:1078) - harvester_node: Harvesting financials for symbol: TCS (Type: tech_services)
+2026-07-04 18:51:01,405 [INFO] (agent_workflow.py:1213) - harvester_node: Extracted tech services SG&A expenditure: INR 0.00
+2026-07-04 18:51:01,405 [INFO] (agent_workflow.py:1216) - harvester_node: Ingested statements for: TCS. Normalised Crores to absolute INR.
+2026-07-04 18:51:01,558 [INFO] (agent_workflow.py:1222) - harvester_node: Fetching daily returns for TCS.NS from yfinance...
+2026-07-04 18:51:02,501 [INFO] (agent_workflow.py:1235) - harvester_node: Loaded 249 historical daily returns.
+2026-07-04 18:51:02,789 [INFO] (agent_workflow.py:1245) - harvester_node: Calculated Beta against Nifty 50: 0.8559
+2026-07-04 18:51:02,805 [INFO] (agent_workflow.py:1258) - narrative_node: Executing credit ratings & announcement review for: TCS
+2026-07-04 18:51:02,828 [INFO] (agent_workflow.py:1292) - narrative_node: Completed. AD-CoT Analyst WACC penalty alpha: 50 bps
+2026-07-04 18:51:02,828 [INFO] (agent_workflow.py:1348) - macro_node: Checking commodity and forecaster macro stress signals for: TCS
+2026-07-04 18:51:03,203 [INFO] (agent_workflow.py:1437) - macro_node: Completed. Shock flag: True, WACC macro overlay penalty: 50 bps, Consensus price target: INR 2900.00
+2026-07-04 18:51:03,203 [INFO] (agent_workflow.py:1580) - calculator_node: Starting tech_services calculations for symbol: TCS
+2026-07-04 18:51:03,212 [INFO] (agent_workflow.py:1832) - calculator_node: Tech services tracking. SG&A: INR 80106.30 Cr, Human Capital Cost: INR 133510.50 Cr
+2026-07-04 18:51:03,214 [WARNING] (agent_workflow.py:1990) - calculator_node: [OPTIMIZATION DIAGNOSTIC TRACE] Gap threshold exceeded (41.46% > 35.0%). Consensus Target: INR 2900.00 | Intrinsic Value: INR 1697.59. Key Sensitivities: WACC/Discount Rate is 12.33%, perpetuity growth rate (g) is 3.93%, Beta is 0.86, Borrowings debt value is INR 112,830,000,000.00.
+2026-07-04 18:51:03,243 [INFO] (agent_workflow.py:130) - Cache WRITE for key 'company:TCS:appraisal'
+2026-07-04 18:51:03,243 [INFO] (agent_workflow.py:2128) - calculator_node: Completed. Intrinsic Share Value: INR 1697.59 (Consensus Gap: 41.46%). Solvency Zone: Safe Zone. VaR 95%: 9.76%
+2026-07-04 18:51:03,255 [INFO] (report_generator.py:799) - generate_pdf: Rendering Jinja2 template for symbol: TCS
+2026-07-04 18:51:03,370 [INFO] (report_generator.py:810) - generate_pdf: Launching Playwright headless Chromium...
+2026-07-04 18:51:10,033 [INFO] (report_generator.py:823) - generate_pdf: Compiling and saving print-ready PDF to: TCS_credit_dossier.pdf
+2026-07-04 18:51:12,368 [INFO] (report_generator.py:833) - generate_pdf: Print-ready credit dossier PDF compiled successfully at: TCS_credit_dossier.pdf
+2026-07-04 18:51:12,377 [INFO] (agent_workflow.py:883) - supervisor_node: Initiating sector profiling & cache lookup for symbol: HDFCBANK
+2026-07-04 18:51:13,583 [INFO] (agent_workflow.py:113) - Cache MISS for key 'company:HDFCBANK:appraisal'
+2026-07-04 18:51:13,621 [INFO] (agent_workflow.py:108) - Cache HIT for key 'macro:india_10y_gsec' (age: 0.00 hours)
+2026-07-04 18:51:13,656 [INFO] (agent_workflow.py:253) - Using cached 10Y G-Sec yield.
+2026-07-04 18:51:13,690 [INFO] (agent_workflow.py:108) - Cache HIT for key 'macro:india_erp' (age: 0.00 hours)
+2026-07-04 18:51:13,716 [INFO] (agent_workflow.py:290) - Using cached baseline Equity Risk Premium.
+2026-07-04 18:51:13,733 [INFO] (agent_workflow.py:108) - Cache HIT for key 'macro:brent_crude_30d_shift' (age: 0.00 hours)
+2026-07-04 18:51:13,737 [INFO] (agent_workflow.py:243) - Using cached Brent Crude 30-day shift.
+2026-07-04 18:51:13,737 [INFO] (agent_workflow.py:930) - supervisor_node: Harvesting raw Screener elements for guardrail sector check...
+2026-07-04 18:51:13,737 [INFO] (agent_workflow.py:511) - fetch_screener_data: Initializing Screener harvesting for symbol: HDFCBANK (sessionid: None)
+2026-07-04 18:51:13,737 [INFO] (agent_workflow.py:524) - fetch_screener_data: Requesting consolidated page: https://www.screener.in/company/HDFCBANK/consolidated/
+2026-07-04 18:51:14,308 [INFO] (agent_workflow.py:543) - fetch_screener_data: Successfully fetched page (length=210752). Parsing HTML...
+2026-07-04 18:51:14,638 [INFO] (agent_workflow.py:788) - fetch_screener_data: peers_table found=False, peers parsed=0
+2026-07-04 18:51:15,574 [INFO] (agent_workflow.py:964) - supervisor_node: Guardrail check metadata text:  Financial Services Private Sector Bank HDFC Bank Ltd Financial Services Private Sector Bank HDFC Bank Ltd
+2026-07-04 18:51:15,577 [INFO] (agent_workflow.py:995) - Programmatic Routing Filter hit: Hardcoding 'bfsi' route and skipping classification agent.
+2026-07-04 18:51:15,577 [INFO] (agent_workflow.py:1067) - supervisor_node: Completed. Sector Type: bfsi, Route: bfsi, Years Horizon: 10, perpetuity_growth_rate: 0.0400
+2026-07-04 18:51:15,587 [INFO] (agent_workflow.py:1078) - harvester_node: Harvesting financials for symbol: HDFCBANK (Type: bfsi)
+2026-07-04 18:51:15,587 [INFO] (agent_workflow.py:1093) - harvester_node: Mapped 'Interest' as 'Interest Earned'
+2026-07-04 18:51:15,590 [INFO] (agent_workflow.py:1099) - harvester_node: Mapped 'Expenses' as 'Interest Expended'
+2026-07-04 18:51:15,590 [INFO] (agent_workflow.py:1108) - harvester_node: 'Provisions' row not found. Initialized with zeros.
+2026-07-04 18:51:15,590 [INFO] (agent_workflow.py:1121) - harvester_node: Calculated 'Net Interest Income (NII)' from interest earned and expended.
+2026-07-04 18:51:15,590 [INFO] (agent_workflow.py:1161) - harvester_node: BFSI ratios parsed - CAR: 18.80%, CASA: 38.20%, Gross NPA: 1.36%, Net NPA: 0.33%
+2026-07-04 18:51:15,590 [INFO] (agent_workflow.py:1216) - harvester_node: Ingested statements for: HDFCBANK. Normalised Crores to absolute INR.
+2026-07-04 18:51:15,598 [INFO] (agent_workflow.py:1222) - harvester_node: Fetching daily returns for HDFCBANK.NS from yfinance...
+2026-07-04 18:51:15,913 [INFO] (agent_workflow.py:1235) - harvester_node: Loaded 249 historical daily returns.
+2026-07-04 18:51:16,875 [INFO] (agent_workflow.py:1245) - harvester_node: Calculated Beta against Nifty 50: 1.2355
+2026-07-04 18:51:16,877 [INFO] (agent_workflow.py:1258) - narrative_node: Executing credit ratings & announcement review for: HDFCBANK
+2026-07-04 18:51:16,877 [INFO] (agent_workflow.py:1286) - narrative_node: CAR is 18.80% (>= 15%). Qualitative alpha Ke penalty capped at 75 bps.
+2026-07-04 18:51:16,877 [INFO] (agent_workflow.py:1292) - narrative_node: Completed. AD-CoT Analyst Cost of Equity (Ke) penalty alpha: 75 bps
+2026-07-04 18:51:16,877 [INFO] (agent_workflow.py:1348) - macro_node: Checking commodity and forecaster macro stress signals for: HDFCBANK
+2026-07-04 18:51:17,317 [INFO] (agent_workflow.py:1437) - macro_node: Completed. Shock flag: True, Cost of Equity (Ke) macro overlay penalty: 50 bps, Consensus price target: INR 1600.00
+2026-07-04 18:51:17,317 [INFO] (agent_workflow.py:1580) - calculator_node: Starting bfsi calculations for symbol: HDFCBANK
+2026-07-04 18:51:17,332 [WARNING] (agent_workflow.py:1990) - calculator_node: [OPTIMIZATION DIAGNOSTIC TRACE] Gap threshold exceeded (64.73% > 35.0%). Consensus Target: INR 1600.00 | Intrinsic Value: INR 564.35. Key Sensitivities: Cost of Equity (Ke) is 15.17%, perpetuity growth rate (g) is 4.00%, Beta is 1.24, Borrowings debt value is INR 0.00.
+2026-07-04 18:51:17,366 [INFO] (agent_workflow.py:130) - Cache WRITE for key 'company:HDFCBANK:appraisal'
+2026-07-04 18:51:17,371 [INFO] (agent_workflow.py:2128) - calculator_node: Completed. Intrinsic Share Value: INR 564.35 (Consensus Gap: 64.73%). Solvency Zone: Safe Zone. VaR 95%: 6.96%
+2026-07-04 18:51:17,378 [INFO] (report_generator.py:799) - generate_pdf: Rendering Jinja2 template for symbol: HDFCBANK
+2026-07-04 18:51:17,437 [INFO] (report_generator.py:810) - generate_pdf: Launching Playwright headless Chromium...
+2026-07-04 18:51:26,015 [INFO] (report_generator.py:823) - generate_pdf: Compiling and saving print-ready PDF to: HDFCBANK_credit_dossier.pdf
+2026-07-04 18:51:27,770 [INFO] (report_generator.py:833) - generate_pdf: Print-ready credit dossier PDF compiled successfully at: HDFCBANK_credit_dossier.pdf
+2026-07-04 18:51:27,785 [INFO] (agent_workflow.py:883) - supervisor_node: Initiating sector profiling & cache lookup for symbol: SUNPHARMA
+2026-07-04 18:51:28,755 [INFO] (agent_workflow.py:113) - Cache MISS for key 'company:SUNPHARMA:appraisal'
+2026-07-04 18:51:28,761 [INFO] (agent_workflow.py:108) - Cache HIT for key 'macro:india_10y_gsec' (age: 0.01 hours)
+2026-07-04 18:51:28,761 [INFO] (agent_workflow.py:253) - Using cached 10Y G-Sec yield.
+2026-07-04 18:51:28,770 [INFO] (agent_workflow.py:108) - Cache HIT for key 'macro:india_erp' (age: 0.01 hours)
+2026-07-04 18:51:28,771 [INFO] (agent_workflow.py:290) - Using cached baseline Equity Risk Premium.
+2026-07-04 18:51:28,774 [INFO] (agent_workflow.py:108) - Cache HIT for key 'macro:brent_crude_30d_shift' (age: 0.01 hours)
+2026-07-04 18:51:28,776 [INFO] (agent_workflow.py:243) - Using cached Brent Crude 30-day shift.
+2026-07-04 18:51:28,776 [INFO] (agent_workflow.py:930) - supervisor_node: Harvesting raw Screener elements for guardrail sector check...
+2026-07-04 18:51:28,776 [INFO] (agent_workflow.py:511) - fetch_screener_data: Initializing Screener harvesting for symbol: SUNPHARMA (sessionid: None)
+2026-07-04 18:51:28,776 [INFO] (agent_workflow.py:524) - fetch_screener_data: Requesting consolidated page: https://www.screener.in/company/SUNPHARMA/consolidated/
+2026-07-04 18:51:29,310 [INFO] (agent_workflow.py:543) - fetch_screener_data: Successfully fetched page (length=221849). Parsing HTML...
+2026-07-04 18:51:29,509 [INFO] (agent_workflow.py:788) - fetch_screener_data: peers_table found=False, peers parsed=0
+2026-07-04 18:51:30,402 [INFO] (agent_workflow.py:964) - supervisor_node: Guardrail check metadata text:  Pharmaceuticals Drugs Sun Pharmaceutical Industries Ltd Healthcare Pharmaceuticals Sun Pharmaceutical Industries Ltd
+2026-07-04 18:51:30,402 [INFO] (agent_workflow.py:1001) - Programmatic Routing Filter hit: Hardcoding 'pharma_life' route and skipping classification agent.
+2026-07-04 18:51:30,402 [INFO] (agent_workflow.py:1067) - supervisor_node: Completed. Sector Type: pharma_life, Route: pharma_life, Years Horizon: 10, perpetuity_growth_rate: 0.0393
+2026-07-04 18:51:30,402 [INFO] (agent_workflow.py:1078) - harvester_node: Harvesting financials for symbol: SUNPHARMA (Type: pharma_life)
+2026-07-04 18:51:30,420 [INFO] (agent_workflow.py:1192) - harvester_node: Extracted pharma R&D expenditure: INR 0.00
+2026-07-04 18:51:30,421 [INFO] (agent_workflow.py:1216) - harvester_node: Ingested statements for: SUNPHARMA. Normalised Crores to absolute INR.
+2026-07-04 18:51:30,421 [INFO] (agent_workflow.py:1222) - harvester_node: Fetching daily returns for SUNPHARMA.NS from yfinance...
+2026-07-04 18:51:30,749 [INFO] (agent_workflow.py:1235) - harvester_node: Loaded 249 historical daily returns.
+2026-07-04 18:51:30,908 [INFO] (agent_workflow.py:1245) - harvester_node: Calculated Beta against Nifty 50: 0.5409
+2026-07-04 18:51:30,910 [INFO] (agent_workflow.py:1258) - narrative_node: Executing credit ratings & announcement review for: SUNPHARMA
+2026-07-04 18:51:30,916 [INFO] (agent_workflow.py:1292) - narrative_node: Completed. AD-CoT Analyst WACC penalty alpha: 150 bps
+2026-07-04 18:51:30,926 [INFO] (agent_workflow.py:1348) - macro_node: Checking commodity and forecaster macro stress signals for: SUNPHARMA
+2026-07-04 18:51:31,507 [INFO] (agent_workflow.py:1437) - macro_node: Completed. Shock flag: True, WACC macro overlay penalty: 50 bps, Consensus price target: INR 2047.35
+2026-07-04 18:51:31,507 [INFO] (agent_workflow.py:1580) - calculator_node: Starting pharma_life calculations for symbol: SUNPHARMA
+2026-07-04 18:51:31,512 [INFO] (agent_workflow.py:1825) - calculator_node: Capitalized pharma R&D back to EBIT. Asset base: INR 23384.80 Cr
+2026-07-04 18:51:31,512 [WARNING] (agent_workflow.py:1990) - calculator_node: [OPTIMIZATION DIAGNOSTIC TRACE] Gap threshold exceeded (83.33% > 35.0%). Consensus Target: INR 2047.35 | Intrinsic Value: INR 341.40. Key Sensitivities: WACC/Discount Rate is 11.91%, perpetuity growth rate (g) is 3.93%, Beta is 0.54, Borrowings debt value is INR 46,270,000,000.00.
+2026-07-04 18:51:31,583 [INFO] (agent_workflow.py:130) - Cache WRITE for key 'company:SUNPHARMA:appraisal'
+2026-07-04 18:51:31,595 [INFO] (agent_workflow.py:2128) - calculator_node: Completed. Intrinsic Share Value: INR 341.40 (Consensus Gap: 83.33%). Solvency Zone: Safe Zone. VaR 95%: 5.72%
+2026-07-04 18:51:31,607 [INFO] (report_generator.py:799) - generate_pdf: Rendering Jinja2 template for symbol: SUNPHARMA
+2026-07-04 18:51:31,719 [INFO] (report_generator.py:810) - generate_pdf: Launching Playwright headless Chromium...
+2026-07-04 18:51:38,059 [INFO] (report_generator.py:823) - generate_pdf: Compiling and saving print-ready PDF to: SUNPHARMA_credit_dossier.pdf
+2026-07-04 18:51:40,392 [INFO] (report_generator.py:833) - generate_pdf: Print-ready credit dossier PDF compiled successfully at: SUNPHARMA_credit_dossier.pdf
+2026-07-04 18:51:40,406 [INFO] (agent_workflow.py:883) - supervisor_node: Initiating sector profiling & cache lookup for symbol: INFY
+2026-07-04 18:51:43,487 [INFO] (agent_workflow.py:113) - Cache MISS for key 'company:INFY:appraisal'
+2026-07-04 18:51:43,487 [INFO] (agent_workflow.py:108) - Cache HIT for key 'macro:india_10y_gsec' (age: 0.01 hours)
+2026-07-04 18:51:43,487 [INFO] (agent_workflow.py:253) - Using cached 10Y G-Sec yield.
+2026-07-04 18:51:43,495 [INFO] (agent_workflow.py:108) - Cache HIT for key 'macro:india_erp' (age: 0.01 hours)
+2026-07-04 18:51:43,500 [INFO] (agent_workflow.py:290) - Using cached baseline Equity Risk Premium.
+2026-07-04 18:51:43,504 [INFO] (agent_workflow.py:108) - Cache HIT for key 'macro:brent_crude_30d_shift' (age: 0.01 hours)
+2026-07-04 18:51:43,505 [INFO] (agent_workflow.py:243) - Using cached Brent Crude 30-day shift.
+2026-07-04 18:51:43,505 [INFO] (agent_workflow.py:930) - supervisor_node: Harvesting raw Screener elements for guardrail sector check...
+2026-07-04 18:51:43,507 [INFO] (agent_workflow.py:511) - fetch_screener_data: Initializing Screener harvesting for symbol: INFY (sessionid: None)
+2026-07-04 18:51:43,507 [INFO] (agent_workflow.py:524) - fetch_screener_data: Requesting consolidated page: https://www.screener.in/company/INFY/consolidated/
+2026-07-04 18:51:44,212 [INFO] (agent_workflow.py:543) - fetch_screener_data: Successfully fetched page (length=229312). Parsing HTML...
+2026-07-04 18:51:44,544 [INFO] (agent_workflow.py:788) - fetch_screener_data: peers_table found=False, peers parsed=0
+2026-07-04 18:51:45,129 [INFO] (agent_workflow.py:489) - fetch_tickertape_info: TickerTape resolved info for symbol: INFY
+2026-07-04 18:51:45,688 [INFO] (agent_workflow.py:964) - supervisor_node: Guardrail check metadata text:  Manufacturing industrial automobile steel company Information Technology Computers - Software & Consulting Infosys Ltd   
+2026-07-04 18:51:45,688 [INFO] (agent_workflow.py:998) - Programmatic Routing Filter hit: Hardcoding 'tech_services' route and skipping classification agent.
+2026-07-04 18:51:45,688 [INFO] (agent_workflow.py:1067) - supervisor_node: Completed. Sector Type: tech_services, Route: tech_services, Years Horizon: 5, perpetuity_growth_rate: 0.0393
+2026-07-04 18:51:45,701 [INFO] (agent_workflow.py:1078) - harvester_node: Harvesting financials for symbol: INFY (Type: tech_services)
+2026-07-04 18:51:45,704 [INFO] (agent_workflow.py:1213) - harvester_node: Extracted tech services SG&A expenditure: INR 0.00
+2026-07-04 18:51:45,705 [INFO] (agent_workflow.py:1216) - harvester_node: Ingested statements for: INFY. Normalised Crores to absolute INR.
+2026-07-04 18:51:45,705 [INFO] (agent_workflow.py:1222) - harvester_node: Fetching daily returns for INFY.NS from yfinance...
+2026-07-04 18:51:46,011 [INFO] (agent_workflow.py:1235) - harvester_node: Loaded 249 historical daily returns.
+2026-07-04 18:51:46,177 [INFO] (agent_workflow.py:1245) - harvester_node: Calculated Beta against Nifty 50: 0.7504
+2026-07-04 18:51:46,177 [INFO] (agent_workflow.py:1258) - narrative_node: Executing credit ratings & announcement review for: INFY
+2026-07-04 18:51:46,184 [INFO] (agent_workflow.py:1292) - narrative_node: Completed. AD-CoT Analyst WACC penalty alpha: 50 bps
+2026-07-04 18:51:46,187 [INFO] (agent_workflow.py:1348) - macro_node: Checking commodity and forecaster macro stress signals for: INFY
+2026-07-04 18:51:47,420 [INFO] (agent_workflow.py:1437) - macro_node: Completed. Shock flag: True, WACC macro overlay penalty: 50 bps, Consensus price target: INR 1353.78
+2026-07-04 18:51:47,424 [INFO] (agent_workflow.py:1580) - calculator_node: Starting tech_services calculations for symbol: INFY
+2026-07-04 18:51:47,424 [INFO] (agent_workflow.py:1832) - calculator_node: Tech services tracking. SG&A: INR 53595.00 Cr, Human Capital Cost: INR 89325.00 Cr
+2026-07-04 18:51:47,471 [INFO] (agent_workflow.py:130) - Cache WRITE for key 'company:INFY:appraisal'
+2026-07-04 18:51:47,471 [INFO] (agent_workflow.py:2128) - calculator_node: Completed. Intrinsic Share Value: INR 1065.92 (Consensus Gap: 21.26%). Solvency Zone: Safe Zone. VaR 95%: 10.44%
+2026-07-04 18:51:47,471 [INFO] (agent_workflow.py:883) - supervisor_node: Initiating sector profiling & cache lookup for symbol: INFY
+2026-07-04 18:51:49,544 [INFO] (agent_workflow.py:108) - Cache HIT for key 'company:INFY:appraisal' (age: 0.00 hours)
+2026-07-04 18:51:49,555 [INFO] (agent_workflow.py:108) - Cache HIT for key 'macro:india_10y_gsec' (age: 0.01 hours)
+2026-07-04 18:51:49,559 [INFO] (agent_workflow.py:253) - Using cached 10Y G-Sec yield.
+2026-07-04 18:51:49,564 [INFO] (agent_workflow.py:108) - Cache HIT for key 'macro:india_erp' (age: 0.01 hours)
+2026-07-04 18:51:49,566 [INFO] (agent_workflow.py:290) - Using cached baseline Equity Risk Premium.
+2026-07-04 18:51:49,571 [INFO] (agent_workflow.py:108) - Cache HIT for key 'macro:brent_crude_30d_shift' (age: 0.01 hours)
+2026-07-04 18:51:49,573 [INFO] (agent_workflow.py:243) - Using cached Brent Crude 30-day shift.
+2026-07-04 18:51:49,573 [INFO] (agent_workflow.py:930) - supervisor_node: Harvesting raw Screener elements for guardrail sector check...
+2026-07-04 18:51:49,575 [INFO] (agent_workflow.py:511) - fetch_screener_data: Initializing Screener harvesting for symbol: INFY (sessionid: None)
+2026-07-04 18:51:49,575 [INFO] (agent_workflow.py:524) - fetch_screener_data: Requesting consolidated page: https://www.screener.in/company/INFY/consolidated/
+2026-07-04 18:51:50,088 [INFO] (agent_workflow.py:543) - fetch_screener_data: Successfully fetched page (length=229312). Parsing HTML...
+2026-07-04 18:51:50,278 [INFO] (agent_workflow.py:788) - fetch_screener_data: peers_table found=False, peers parsed=0
+2026-07-04 18:51:50,739 [INFO] (agent_workflow.py:489) - fetch_tickertape_info: TickerTape resolved info for symbol: INFY
+2026-07-04 18:51:51,260 [INFO] (agent_workflow.py:964) - supervisor_node: Guardrail check metadata text:  Manufacturing industrial automobile steel company Information Technology Computers - Software & Consulting Infosys Ltd   
+2026-07-04 18:51:51,260 [INFO] (agent_workflow.py:998) - Programmatic Routing Filter hit: Hardcoding 'tech_services' route and skipping classification agent.
+2026-07-04 18:51:51,260 [INFO] (agent_workflow.py:1067) - supervisor_node: Completed. Sector Type: tech_services, Route: tech_services, Years Horizon: 5, perpetuity_growth_rate: 0.0393
+2026-07-04 18:51:51,266 [INFO] (agent_workflow.py:1078) - harvester_node: Harvesting financials for symbol: INFY (Type: tech_services)
+2026-07-04 18:51:51,268 [INFO] (agent_workflow.py:1213) - harvester_node: Extracted tech services SG&A expenditure: INR 0.00
+2026-07-04 18:51:51,268 [INFO] (agent_workflow.py:1216) - harvester_node: Ingested statements for: INFY. Normalised Crores to absolute INR.
+2026-07-04 18:51:51,268 [INFO] (agent_workflow.py:1222) - harvester_node: Fetching daily returns for INFY.NS from yfinance...
+2026-07-04 18:51:51,701 [INFO] (agent_workflow.py:1235) - harvester_node: Loaded 249 historical daily returns.
+2026-07-04 18:51:51,897 [INFO] (agent_workflow.py:1245) - harvester_node: Calculated Beta against Nifty 50: 0.7504
+2026-07-04 18:51:51,899 [INFO] (agent_workflow.py:1258) - narrative_node: Executing credit ratings & announcement review for: INFY
+2026-07-04 18:51:51,909 [INFO] (agent_workflow.py:1292) - narrative_node: Completed. AD-CoT Analyst WACC penalty alpha: 50 bps
+2026-07-04 18:51:51,909 [INFO] (agent_workflow.py:1348) - macro_node: Checking commodity and forecaster macro stress signals for: INFY
+2026-07-04 18:51:52,279 [INFO] (agent_workflow.py:1437) - macro_node: Completed. Shock flag: True, WACC macro overlay penalty: 50 bps, Consensus price target: INR 1353.78
+2026-07-04 18:51:52,279 [INFO] (agent_workflow.py:1580) - calculator_node: Starting tech_services calculations for symbol: INFY
+2026-07-04 18:51:52,279 [INFO] (agent_workflow.py:1832) - calculator_node: Tech services tracking. SG&A: INR 53595.00 Cr, Human Capital Cost: INR 89325.00 Cr
+2026-07-04 18:51:52,350 [INFO] (agent_workflow.py:130) - Cache WRITE for key 'company:INFY:appraisal'
+2026-07-04 18:51:52,358 [INFO] (agent_workflow.py:2128) - calculator_node: Completed. Intrinsic Share Value: INR 1065.92 (Consensus Gap: 21.26%). Solvency Zone: Safe Zone. VaR 95%: 10.44%
+2026-07-04 18:57:44,624 [INFO] (agent_workflow.py:70) - clean_environment_api_keys: Both GOOGLE_API_KEY and GEMINI_API_KEY were set. Cleared GOOGLE_API_KEY to prioritize GEMINI_API_KEY.
+2026-07-04 18:57:46,945 [INFO] (agent_workflow.py:883) - supervisor_node: Initiating sector profiling & cache lookup for symbol: TCS
+2026-07-04 18:57:48,127 [INFO] (agent_workflow.py:108) - Cache HIT for key 'company:TCS:appraisal' (age: 0.11 hours)
+2026-07-04 18:57:48,143 [INFO] (agent_workflow.py:911) - Supervisor: Found cached appraisal for TCS. Short-circuiting directly to calculator_node.
+2026-07-04 18:57:48,152 [INFO] (agent_workflow.py:1581) - calculator_node: Restoring cached appraisal calculations.
+2026-07-04 18:57:48,177 [INFO] (report_generator.py:799) - generate_pdf: Rendering Jinja2 template for symbol: TCS
+2026-07-04 18:57:48,276 [INFO] (report_generator.py:810) - generate_pdf: Launching Playwright headless Chromium...
+2026-07-04 18:57:56,905 [INFO] (report_generator.py:823) - generate_pdf: Compiling and saving print-ready PDF to: TCS_credit_dossier.pdf
+2026-07-04 18:57:58,655 [INFO] (report_generator.py:833) - generate_pdf: Print-ready credit dossier PDF compiled successfully at: TCS_credit_dossier.pdf
+2026-07-04 18:57:58,655 [INFO] (agent_workflow.py:883) - supervisor_node: Initiating sector profiling & cache lookup for symbol: HDFCBANK
+2026-07-04 18:58:01,870 [INFO] (agent_workflow.py:113) - Cache MISS for key 'company:HDFCBANK:appraisal'
+2026-07-04 18:58:01,884 [INFO] (agent_workflow.py:113) - Cache MISS for key 'macro:india_10y_gsec'
+2026-07-04 18:58:01,885 [INFO] (agent_workflow.py:178) - fetch_gsec_yield_with_search: Running search query: India 10-Year Government Bond Yield live price moneycontrol
+2026-07-04 18:58:02,378 [INFO] (agent_workflow.py:183) - fetch_gsec_yield_with_search: Extracted yield from search snippet: 0.0712
+2026-07-04 18:58:02,397 [INFO] (agent_workflow.py:130) - Cache WRITE for key 'macro:india_10y_gsec'
+2026-07-04 18:58:02,419 [INFO] (agent_workflow.py:113) - Cache MISS for key 'macro:india_erp'
+2026-07-04 18:58:02,426 [INFO] (agent_workflow.py:276) - fetch_erp_with_search: Running search query: India baseline equity risk premium ERP Damodaran
+2026-07-04 18:58:02,939 [INFO] (agent_workflow.py:281) - fetch_erp_with_search: Extracted ERP from search snippet: 0.0550
+2026-07-04 18:58:02,960 [INFO] (agent_workflow.py:130) - Cache WRITE for key 'macro:india_erp'
+2026-07-04 18:58:02,988 [INFO] (agent_workflow.py:113) - Cache MISS for key 'macro:brent_crude_30d_shift'
+2026-07-04 18:58:02,988 [INFO] (agent_workflow.py:225) - fetch_brent_crude_shift: Fetching Brent Crude index shift via Google Search (No yfinance)...
+2026-07-04 18:58:03,444 [INFO] (agent_workflow.py:232) - fetch_brent_crude_shift: Extracted Brent Crude shift: 5.60%
+2026-07-04 18:58:03,448 [INFO] (agent_workflow.py:130) - Cache WRITE for key 'macro:brent_crude_30d_shift'
+2026-07-04 18:58:03,452 [INFO] (agent_workflow.py:930) - supervisor_node: Harvesting raw Screener elements for guardrail sector check...
+2026-07-04 18:58:03,452 [INFO] (agent_workflow.py:511) - fetch_screener_data: Initializing Screener harvesting for symbol: HDFCBANK (sessionid: None)
+2026-07-04 18:58:03,452 [INFO] (agent_workflow.py:524) - fetch_screener_data: Requesting consolidated page: https://www.screener.in/company/HDFCBANK/consolidated/
+2026-07-04 18:58:03,988 [INFO] (agent_workflow.py:543) - fetch_screener_data: Successfully fetched page (length=210752). Parsing HTML...
+2026-07-04 18:58:04,245 [INFO] (agent_workflow.py:788) - fetch_screener_data: peers_table found=False, peers parsed=0
+2026-07-04 18:58:05,192 [INFO] (agent_workflow.py:964) - supervisor_node: Guardrail check metadata text:  Financial Services Private Sector Bank HDFC Bank Ltd Financial Services Private Sector Bank HDFC Bank Ltd
+2026-07-04 18:58:05,192 [INFO] (agent_workflow.py:995) - Programmatic Routing Filter hit: Hardcoding 'bfsi' route and skipping classification agent.
+2026-07-04 18:58:05,192 [INFO] (agent_workflow.py:1067) - supervisor_node: Completed. Sector Type: bfsi, Route: bfsi, Years Horizon: 10, perpetuity_growth_rate: 0.0400
+2026-07-04 18:58:05,208 [INFO] (agent_workflow.py:1082) - harvester_node: Harvesting financials for symbol: HDFCBANK (Type: bfsi)
+2026-07-04 18:58:05,212 [INFO] (agent_workflow.py:1097) - harvester_node: Mapped 'Interest' as 'Interest Earned'
+2026-07-04 18:58:05,212 [INFO] (agent_workflow.py:1103) - harvester_node: Mapped 'Expenses' as 'Interest Expended'
+2026-07-04 18:58:05,212 [INFO] (agent_workflow.py:1112) - harvester_node: 'Provisions' row not found. Initialized with zeros.
+2026-07-04 18:58:05,217 [INFO] (agent_workflow.py:1125) - harvester_node: Calculated 'Net Interest Income (NII)' from interest earned and expended.
+2026-07-04 18:58:05,217 [INFO] (agent_workflow.py:1165) - harvester_node: BFSI ratios parsed - CAR: 18.80%, CASA: 38.20%, Gross NPA: 1.36%, Net NPA: 0.33%
+2026-07-04 18:58:05,217 [INFO] (agent_workflow.py:1220) - harvester_node: Ingested statements for: HDFCBANK. Normalised Crores to absolute INR.
+2026-07-04 18:58:05,392 [INFO] (agent_workflow.py:1226) - harvester_node: Fetching daily returns for HDFCBANK.NS from yfinance...
+2026-07-04 18:58:06,367 [INFO] (agent_workflow.py:1239) - harvester_node: Loaded 249 historical daily returns.
+2026-07-04 18:58:06,533 [INFO] (agent_workflow.py:1249) - harvester_node: Calculated Beta against Nifty 50: 1.2355
+2026-07-04 18:58:06,533 [INFO] (agent_workflow.py:1262) - narrative_node: Executing credit ratings & announcement review for: HDFCBANK
+2026-07-04 18:58:06,543 [INFO] (agent_workflow.py:1290) - narrative_node: CAR is 18.80% (>= 15%). Qualitative alpha Ke penalty capped at 75 bps.
+2026-07-04 18:58:06,550 [INFO] (agent_workflow.py:1296) - narrative_node: Completed. AD-CoT Analyst Cost of Equity (Ke) penalty alpha: 75 bps
+2026-07-04 18:58:06,550 [INFO] (agent_workflow.py:1352) - macro_node: Checking commodity and forecaster macro stress signals for: HDFCBANK
+2026-07-04 18:58:06,939 [INFO] (agent_workflow.py:1441) - macro_node: Completed. Shock flag: True, Cost of Equity (Ke) macro overlay penalty: 50 bps, Consensus price target: INR 1600.00
+2026-07-04 18:58:06,946 [INFO] (agent_workflow.py:1584) - calculator_node: Starting bfsi calculations for symbol: HDFCBANK
+2026-07-04 18:58:06,952 [WARNING] (agent_workflow.py:1994) - calculator_node: [OPTIMIZATION DIAGNOSTIC TRACE] Gap threshold exceeded (64.73% > 35.0%). Consensus Target: INR 1600.00 | Intrinsic Value: INR 564.35. Key Sensitivities: Cost of Equity (Ke) is 15.17%, perpetuity growth rate (g) is 4.00%, Beta is 1.24, Borrowings debt value is INR 0.00.
+2026-07-04 18:58:07,023 [INFO] (agent_workflow.py:130) - Cache WRITE for key 'company:HDFCBANK:appraisal'
+2026-07-04 18:58:07,027 [INFO] (agent_workflow.py:2132) - calculator_node: Completed. Intrinsic Share Value: INR 564.35 (Consensus Gap: 64.73%). Solvency Zone: Safe Zone. VaR 95%: 6.96%
+2026-07-04 18:58:07,027 [INFO] (report_generator.py:799) - generate_pdf: Rendering Jinja2 template for symbol: HDFCBANK
+2026-07-04 18:58:07,110 [INFO] (report_generator.py:810) - generate_pdf: Launching Playwright headless Chromium...
+2026-07-04 18:58:18,805 [INFO] (report_generator.py:823) - generate_pdf: Compiling and saving print-ready PDF to: HDFCBANK_credit_dossier.pdf
+2026-07-04 18:58:20,579 [INFO] (report_generator.py:833) - generate_pdf: Print-ready credit dossier PDF compiled successfully at: HDFCBANK_credit_dossier.pdf
+2026-07-04 18:58:20,588 [INFO] (agent_workflow.py:883) - supervisor_node: Initiating sector profiling & cache lookup for symbol: SUNPHARMA
+2026-07-04 18:58:22,354 [INFO] (agent_workflow.py:113) - Cache MISS for key 'company:SUNPHARMA:appraisal'
+2026-07-04 18:58:22,354 [INFO] (agent_workflow.py:108) - Cache HIT for key 'macro:india_10y_gsec' (age: 0.01 hours)
+2026-07-04 18:58:22,354 [INFO] (agent_workflow.py:253) - Using cached 10Y G-Sec yield.
+2026-07-04 18:58:22,371 [INFO] (agent_workflow.py:108) - Cache HIT for key 'macro:india_erp' (age: 0.01 hours)
+2026-07-04 18:58:22,371 [INFO] (agent_workflow.py:290) - Using cached baseline Equity Risk Premium.
+2026-07-04 18:58:22,379 [INFO] (agent_workflow.py:108) - Cache HIT for key 'macro:brent_crude_30d_shift' (age: 0.01 hours)
+2026-07-04 18:58:22,379 [INFO] (agent_workflow.py:243) - Using cached Brent Crude 30-day shift.
+2026-07-04 18:58:22,379 [INFO] (agent_workflow.py:930) - supervisor_node: Harvesting raw Screener elements for guardrail sector check...
+2026-07-04 18:58:22,379 [INFO] (agent_workflow.py:511) - fetch_screener_data: Initializing Screener harvesting for symbol: SUNPHARMA (sessionid: None)
+2026-07-04 18:58:22,379 [INFO] (agent_workflow.py:524) - fetch_screener_data: Requesting consolidated page: https://www.screener.in/company/SUNPHARMA/consolidated/
+2026-07-04 18:58:22,875 [INFO] (agent_workflow.py:543) - fetch_screener_data: Successfully fetched page (length=221849). Parsing HTML...
+2026-07-04 18:58:23,172 [INFO] (agent_workflow.py:788) - fetch_screener_data: peers_table found=False, peers parsed=0
+2026-07-04 18:58:24,087 [INFO] (agent_workflow.py:964) - supervisor_node: Guardrail check metadata text:  Pharmaceuticals Drugs Sun Pharmaceutical Industries Ltd Healthcare Pharmaceuticals Sun Pharmaceutical Industries Ltd
+2026-07-04 18:58:24,087 [INFO] (agent_workflow.py:1001) - Programmatic Routing Filter hit: Hardcoding 'pharma_life' route and skipping classification agent.
+2026-07-04 18:58:24,087 [INFO] (agent_workflow.py:1067) - supervisor_node: Completed. Sector Type: pharma_life, Route: pharma_life, Years Horizon: 10, perpetuity_growth_rate: 0.0393
+2026-07-04 18:58:24,106 [INFO] (agent_workflow.py:1082) - harvester_node: Harvesting financials for symbol: SUNPHARMA (Type: pharma_life)
+2026-07-04 18:58:24,109 [INFO] (agent_workflow.py:1196) - harvester_node: Extracted pharma R&D expenditure: INR 0.00
+2026-07-04 18:58:24,111 [INFO] (agent_workflow.py:1220) - harvester_node: Ingested statements for: SUNPHARMA. Normalised Crores to absolute INR.
+2026-07-04 18:58:24,111 [INFO] (agent_workflow.py:1226) - harvester_node: Fetching daily returns for SUNPHARMA.NS from yfinance...
+2026-07-04 18:58:24,476 [INFO] (agent_workflow.py:1239) - harvester_node: Loaded 249 historical daily returns.
+2026-07-04 18:58:24,606 [INFO] (agent_workflow.py:1249) - harvester_node: Calculated Beta against Nifty 50: 0.5409
+2026-07-04 18:58:24,606 [INFO] (agent_workflow.py:1262) - narrative_node: Executing credit ratings & announcement review for: SUNPHARMA
+2026-07-04 18:58:24,606 [INFO] (agent_workflow.py:1296) - narrative_node: Completed. AD-CoT Analyst WACC penalty alpha: 150 bps
+2026-07-04 18:58:24,621 [INFO] (agent_workflow.py:1352) - macro_node: Checking commodity and forecaster macro stress signals for: SUNPHARMA
+2026-07-04 18:58:25,425 [INFO] (agent_workflow.py:1441) - macro_node: Completed. Shock flag: True, WACC macro overlay penalty: 50 bps, Consensus price target: INR 2047.35
+2026-07-04 18:58:25,425 [INFO] (agent_workflow.py:1584) - calculator_node: Starting pharma_life calculations for symbol: SUNPHARMA
+2026-07-04 18:58:25,425 [INFO] (agent_workflow.py:1829) - calculator_node: Capitalized pharma R&D back to EBIT. Asset base: INR 23384.80 Cr
+2026-07-04 18:58:25,441 [WARNING] (agent_workflow.py:1994) - calculator_node: [OPTIMIZATION DIAGNOSTIC TRACE] Gap threshold exceeded (83.33% > 35.0%). Consensus Target: INR 2047.35 | Intrinsic Value: INR 341.40. Key Sensitivities: WACC/Discount Rate is 11.91%, perpetuity growth rate (g) is 3.93%, Beta is 0.54, Borrowings debt value is INR 46,270,000,000.00.
+2026-07-04 18:58:25,504 [INFO] (agent_workflow.py:130) - Cache WRITE for key 'company:SUNPHARMA:appraisal'
+2026-07-04 18:58:25,509 [INFO] (agent_workflow.py:2132) - calculator_node: Completed. Intrinsic Share Value: INR 341.40 (Consensus Gap: 83.33%). Solvency Zone: Safe Zone. VaR 95%: 5.72%
+2026-07-04 18:58:25,517 [INFO] (report_generator.py:799) - generate_pdf: Rendering Jinja2 template for symbol: SUNPHARMA
+2026-07-04 18:58:25,569 [INFO] (report_generator.py:810) - generate_pdf: Launching Playwright headless Chromium...
+2026-07-04 18:58:40,373 [INFO] (report_generator.py:823) - generate_pdf: Compiling and saving print-ready PDF to: SUNPHARMA_credit_dossier.pdf
+2026-07-04 18:58:42,208 [INFO] (report_generator.py:833) - generate_pdf: Print-ready credit dossier PDF compiled successfully at: SUNPHARMA_credit_dossier.pdf
+2026-07-04 18:58:42,208 [INFO] (agent_workflow.py:883) - supervisor_node: Initiating sector profiling & cache lookup for symbol: INFY
+2026-07-04 18:58:47,188 [INFO] (agent_workflow.py:113) - Cache MISS for key 'company:INFY:appraisal'
+2026-07-04 18:58:47,195 [INFO] (agent_workflow.py:108) - Cache HIT for key 'macro:india_10y_gsec' (age: 0.01 hours)
+2026-07-04 18:58:47,195 [INFO] (agent_workflow.py:253) - Using cached 10Y G-Sec yield.
+2026-07-04 18:58:47,201 [INFO] (agent_workflow.py:108) - Cache HIT for key 'macro:india_erp' (age: 0.01 hours)
+2026-07-04 18:58:47,203 [INFO] (agent_workflow.py:290) - Using cached baseline Equity Risk Premium.
+2026-07-04 18:58:47,210 [INFO] (agent_workflow.py:108) - Cache HIT for key 'macro:brent_crude_30d_shift' (age: 0.01 hours)
+2026-07-04 18:58:47,210 [INFO] (agent_workflow.py:243) - Using cached Brent Crude 30-day shift.
+2026-07-04 18:58:47,212 [INFO] (agent_workflow.py:930) - supervisor_node: Harvesting raw Screener elements for guardrail sector check...
+2026-07-04 18:58:47,212 [INFO] (agent_workflow.py:511) - fetch_screener_data: Initializing Screener harvesting for symbol: INFY (sessionid: None)
+2026-07-04 18:58:47,214 [INFO] (agent_workflow.py:524) - fetch_screener_data: Requesting consolidated page: https://www.screener.in/company/INFY/consolidated/
+2026-07-04 18:58:47,937 [INFO] (agent_workflow.py:543) - fetch_screener_data: Successfully fetched page (length=229312). Parsing HTML...
+2026-07-04 18:58:48,201 [INFO] (agent_workflow.py:788) - fetch_screener_data: peers_table found=False, peers parsed=0
+2026-07-04 18:58:48,634 [INFO] (agent_workflow.py:489) - fetch_tickertape_info: TickerTape resolved info for symbol: INFY
+2026-07-04 18:58:49,147 [INFO] (agent_workflow.py:964) - supervisor_node: Guardrail check metadata text:  Manufacturing industrial automobile steel company Information Technology Computers - Software & Consulting Infosys Ltd   
+2026-07-04 18:58:49,147 [INFO] (agent_workflow.py:998) - Programmatic Routing Filter hit: Hardcoding 'tech_services' route and skipping classification agent.
+2026-07-04 18:58:49,147 [INFO] (agent_workflow.py:1067) - supervisor_node: Completed. Sector Type: tech_services, Route: tech_services, Years Horizon: 5, perpetuity_growth_rate: 0.0393
+2026-07-04 18:58:49,166 [INFO] (agent_workflow.py:1082) - harvester_node: Harvesting financials for symbol: INFY (Type: tech_services)
+2026-07-04 18:58:49,166 [INFO] (agent_workflow.py:1217) - harvester_node: Extracted tech services SG&A expenditure: INR 0.00
+2026-07-04 18:58:49,172 [INFO] (agent_workflow.py:1220) - harvester_node: Ingested statements for: INFY. Normalised Crores to absolute INR.
+2026-07-04 18:58:49,172 [INFO] (agent_workflow.py:1226) - harvester_node: Fetching daily returns for INFY.NS from yfinance...
+2026-07-04 18:58:49,507 [INFO] (agent_workflow.py:1239) - harvester_node: Loaded 249 historical daily returns.
+2026-07-04 18:58:49,678 [INFO] (agent_workflow.py:1249) - harvester_node: Calculated Beta against Nifty 50: 0.7504
+2026-07-04 18:58:49,678 [INFO] (agent_workflow.py:1262) - narrative_node: Executing credit ratings & announcement review for: INFY
+2026-07-04 18:58:49,678 [INFO] (agent_workflow.py:1296) - narrative_node: Completed. AD-CoT Analyst WACC penalty alpha: 50 bps
+2026-07-04 18:58:49,678 [INFO] (agent_workflow.py:1352) - macro_node: Checking commodity and forecaster macro stress signals for: INFY
+2026-07-04 18:58:50,259 [INFO] (agent_workflow.py:1441) - macro_node: Completed. Shock flag: True, WACC macro overlay penalty: 50 bps, Consensus price target: INR 1353.78
+2026-07-04 18:58:50,263 [INFO] (agent_workflow.py:1584) - calculator_node: Starting tech_services calculations for symbol: INFY
+2026-07-04 18:58:50,265 [INFO] (agent_workflow.py:1836) - calculator_node: Tech services tracking. SG&A: INR 53595.00 Cr, Human Capital Cost: INR 89325.00 Cr
+2026-07-04 18:58:50,316 [INFO] (agent_workflow.py:130) - Cache WRITE for key 'company:INFY:appraisal'
+2026-07-04 18:58:50,327 [INFO] (agent_workflow.py:2132) - calculator_node: Completed. Intrinsic Share Value: INR 1065.92 (Consensus Gap: 21.26%). Solvency Zone: Safe Zone. VaR 95%: 10.44%
+2026-07-04 18:58:50,327 [INFO] (agent_workflow.py:883) - supervisor_node: Initiating sector profiling & cache lookup for symbol: INFY
+2026-07-04 18:58:52,411 [INFO] (agent_workflow.py:108) - Cache HIT for key 'company:INFY:appraisal' (age: 0.00 hours)
+2026-07-04 18:58:52,411 [INFO] (agent_workflow.py:911) - Supervisor: Found cached appraisal for INFY. Short-circuiting directly to calculator_node.
+2026-07-04 18:58:52,427 [INFO] (agent_workflow.py:1581) - calculator_node: Restoring cached appraisal calculations.
+2026-07-04 18:59:25,136 [INFO] (agent_workflow.py:70) - clean_environment_api_keys: Both GOOGLE_API_KEY and GEMINI_API_KEY were set. Cleared GOOGLE_API_KEY to prioritize GEMINI_API_KEY.
+2026-07-04 18:59:25,261 [INFO] (app.py:39) - app: Both GOOGLE_API_KEY and GEMINI_API_KEY were set. Cleared GOOGLE_API_KEY to prioritize GEMINI_API_KEY.
+2026-07-04 19:00:08,553 [INFO] (agent_workflow.py:70) - clean_environment_api_keys: Both GOOGLE_API_KEY and GEMINI_API_KEY were set. Cleared GOOGLE_API_KEY to prioritize GEMINI_API_KEY.
+2026-07-04 19:00:08,678 [INFO] (app.py:39) - app: Both GOOGLE_API_KEY and GEMINI_API_KEY were set. Cleared GOOGLE_API_KEY to prioritize GEMINI_API_KEY.
+2026-07-04 19:00:09,302 [INFO] (agent_workflow.py:178) - fetch_gsec_yield_with_search: Running search query: India 10-Year Government Bond Yield live price moneycontrol
+2026-07-04 19:00:09,902 [INFO] (agent_workflow.py:183) - fetch_gsec_yield_with_search: Extracted yield from search snippet: 0.0712
+2026-07-04 19:00:09,918 [INFO] (agent_workflow.py:108) - Cache HIT for key 'macro:india_erp' (age: 0.04 hours)
+2026-07-04 19:00:09,921 [INFO] (agent_workflow.py:294) - Using cached baseline Equity Risk Premium.
+2026-07-04 19:00:50,571 [INFO] (agent_workflow.py:887) - supervisor_node: Initiating sector profiling & cache lookup for symbol: ABB
+2026-07-04 19:00:52,429 [INFO] (agent_workflow.py:113) - Cache MISS for key 'company:ABB:appraisal'
+2026-07-04 19:00:52,462 [INFO] (agent_workflow.py:108) - Cache HIT for key 'macro:india_10y_gsec' (age: 0.05 hours)
+2026-07-04 19:00:52,470 [INFO] (agent_workflow.py:257) - Using cached 10Y G-Sec yield.
+2026-07-04 19:00:52,480 [INFO] (agent_workflow.py:108) - Cache HIT for key 'macro:india_erp' (age: 0.05 hours)
+2026-07-04 19:00:52,486 [INFO] (agent_workflow.py:294) - Using cached baseline Equity Risk Premium.
+2026-07-04 19:00:52,502 [INFO] (agent_workflow.py:108) - Cache HIT for key 'macro:brent_crude_30d_shift' (age: 0.05 hours)
+2026-07-04 19:00:52,502 [INFO] (agent_workflow.py:247) - Using cached Brent Crude 30-day shift.
+2026-07-04 19:00:52,502 [INFO] (agent_workflow.py:934) - supervisor_node: Harvesting raw Screener elements for guardrail sector check...
+2026-07-04 19:00:52,502 [INFO] (agent_workflow.py:515) - fetch_screener_data: Initializing Screener harvesting for symbol: ABB (sessionid: None)
+2026-07-04 19:00:52,502 [INFO] (agent_workflow.py:528) - fetch_screener_data: Requesting consolidated page: https://www.screener.in/company/ABB/consolidated/
+2026-07-04 19:00:52,987 [INFO] (agent_workflow.py:547) - fetch_screener_data: Successfully fetched page (length=179699). Parsing HTML...
+2026-07-04 19:00:53,256 [INFO] (agent_workflow.py:792) - fetch_screener_data: peers_table found=False, peers parsed=0
+2026-07-04 19:00:53,623 [INFO] (agent_workflow.py:493) - fetch_tickertape_info: TickerTape resolved info for symbol: ABB
+2026-07-04 19:00:54,147 [INFO] (agent_workflow.py:968) - supervisor_node: Guardrail check metadata text:  Manufacturing industrial automobile steel company Capital Goods Heavy Electrical Equipment ABB India Ltd   
+2026-07-04 19:00:54,147 [INFO] (agent_workflow.py:1008) - Programmatic Routing Filter hit: Hardcoding 'manufacturing' route and skipping classification agent.
+2026-07-04 19:00:54,160 [INFO] (agent_workflow.py:1071) - supervisor_node: Completed. Sector Type: manufacturing, Route: manufacturing, Years Horizon: 10, perpetuity_growth_rate: 0.0393
+2026-07-04 19:00:54,171 [INFO] (agent_workflow.py:1086) - harvester_node: Harvesting financials for symbol: ABB (Type: manufacturing)
+2026-07-04 19:00:54,175 [INFO] (agent_workflow.py:1224) - harvester_node: Ingested statements for: ABB. Normalised Crores to absolute INR.
+2026-07-04 19:00:54,344 [INFO] (agent_workflow.py:1230) - harvester_node: Fetching daily returns for ABB.NS from yfinance...
+2026-07-04 19:00:55,729 [INFO] (agent_workflow.py:1243) - harvester_node: Loaded 249 historical daily returns.
+2026-07-04 19:00:55,945 [INFO] (agent_workflow.py:1253) - harvester_node: Calculated Beta against Nifty 50: 1.0186
+2026-07-04 19:00:55,949 [INFO] (agent_workflow.py:1266) - narrative_node: Executing credit ratings & announcement review for: ABB
+2026-07-04 19:00:55,986 [INFO] (agent_workflow.py:1300) - narrative_node: Completed. AD-CoT Analyst WACC penalty alpha: 150 bps
+2026-07-04 19:00:55,989 [INFO] (agent_workflow.py:1356) - macro_node: Checking commodity and forecaster macro stress signals for: ABB
+2026-07-04 19:00:56,375 [INFO] (agent_workflow.py:1445) - macro_node: Completed. Shock flag: True, WACC macro overlay penalty: 50 bps, Consensus price target: INR 6391.07
+2026-07-04 19:00:56,378 [INFO] (agent_workflow.py:1588) - calculator_node: Starting manufacturing calculations for symbol: ABB
+2026-07-04 19:00:56,387 [INFO] (agent_workflow.py:1949) - calculator_node: Applied holding/project-cycle adjustments for ABB: investments: INR 20000000.00 Cr, capitalized other income: INR 23813990792.13 Cr, premium: INR 22093.05 Cr
+2026-07-04 19:00:56,387 [WARNING] (agent_workflow.py:1998) - calculator_node: [OPTIMIZATION DIAGNOSTIC TRACE] Gap threshold exceeded (17597112.13% > 35.0%). Consensus Target: INR 6391.07 | Intrinsic Value: INR 1124650849.28. Key Sensitivities: WACC/Discount Rate is 14.66%, perpetuity growth rate (g) is 3.93%, Beta is 1.02, Borrowings debt value is INR 850,000,000.00.
+2026-07-04 19:00:56,467 [INFO] (agent_workflow.py:130) - Cache WRITE for key 'company:ABB:appraisal'
+2026-07-04 19:00:56,472 [INFO] (agent_workflow.py:2136) - calculator_node: Completed. Intrinsic Share Value: INR 1124650849.28 (Consensus Gap: 17597112.13%). Solvency Zone: Safe Zone. VaR 95%: 8.38%
+2026-07-04 19:01:53,999 [INFO] (agent_workflow.py:887) - supervisor_node: Initiating sector profiling & cache lookup for symbol: BAJFINANCE
+2026-07-04 19:01:54,918 [INFO] (agent_workflow.py:113) - Cache MISS for key 'company:BAJFINANCE:appraisal'
+2026-07-04 19:01:54,933 [INFO] (agent_workflow.py:108) - Cache HIT for key 'macro:india_10y_gsec' (age: 0.06 hours)
+2026-07-04 19:01:54,943 [INFO] (agent_workflow.py:257) - Using cached 10Y G-Sec yield.
+2026-07-04 19:01:54,950 [INFO] (agent_workflow.py:108) - Cache HIT for key 'macro:india_erp' (age: 0.06 hours)
+2026-07-04 19:01:54,960 [INFO] (agent_workflow.py:294) - Using cached baseline Equity Risk Premium.
+2026-07-04 19:01:54,963 [INFO] (agent_workflow.py:108) - Cache HIT for key 'macro:brent_crude_30d_shift' (age: 0.06 hours)
+2026-07-04 19:01:54,973 [INFO] (agent_workflow.py:247) - Using cached Brent Crude 30-day shift.
+2026-07-04 19:01:54,975 [INFO] (agent_workflow.py:934) - supervisor_node: Harvesting raw Screener elements for guardrail sector check...
+2026-07-04 19:01:54,975 [INFO] (agent_workflow.py:515) - fetch_screener_data: Initializing Screener harvesting for symbol: BAJFINANCE (sessionid: None)
+2026-07-04 19:01:54,975 [INFO] (agent_workflow.py:528) - fetch_screener_data: Requesting consolidated page: https://www.screener.in/company/BAJFINANCE/consolidated/
+2026-07-04 19:01:55,530 [INFO] (agent_workflow.py:547) - fetch_screener_data: Successfully fetched page (length=227796). Parsing HTML...
+2026-07-04 19:01:55,746 [INFO] (agent_workflow.py:792) - fetch_screener_data: peers_table found=False, peers parsed=0
+2026-07-04 19:01:57,669 [INFO] (agent_workflow.py:968) - supervisor_node: Guardrail check metadata text:  Manufacturing industrial automobile steel company Financial Services Non Banking Financial Company (NBFC) Bajaj Finance Ltd
+2026-07-04 19:01:57,669 [INFO] (agent_workflow.py:999) - Programmatic Routing Filter hit: Hardcoding 'bfsi' route and skipping classification agent.
+2026-07-04 19:01:57,669 [INFO] (agent_workflow.py:1071) - supervisor_node: Completed. Sector Type: bfsi, Route: bfsi, Years Horizon: 10, perpetuity_growth_rate: 0.0400
+2026-07-04 19:01:57,684 [INFO] (agent_workflow.py:1086) - harvester_node: Harvesting financials for symbol: BAJFINANCE (Type: bfsi)
+2026-07-04 19:01:57,697 [INFO] (agent_workflow.py:1101) - harvester_node: Mapped 'Interest' as 'Interest Earned'
+2026-07-04 19:01:57,697 [INFO] (agent_workflow.py:1107) - harvester_node: Mapped 'Expenses' as 'Interest Expended'
+2026-07-04 19:01:57,697 [INFO] (agent_workflow.py:1116) - harvester_node: 'Provisions' row not found. Initialized with zeros.
+2026-07-04 19:01:57,712 [INFO] (agent_workflow.py:1129) - harvester_node: Calculated 'Net Interest Income (NII)' from interest earned and expended.
+2026-07-04 19:01:57,715 [INFO] (agent_workflow.py:1169) - harvester_node: BFSI ratios parsed - CAR: 15.00%, CASA: 40.00%, Gross NPA: 2.50%, Net NPA: 0.60%
+2026-07-04 19:01:57,720 [INFO] (agent_workflow.py:1224) - harvester_node: Ingested statements for: BAJFINANCE. Normalised Crores to absolute INR.
+2026-07-04 19:01:57,725 [INFO] (agent_workflow.py:1230) - harvester_node: Fetching daily returns for BAJFINANCE.NS from yfinance...
+2026-07-04 19:01:58,319 [INFO] (agent_workflow.py:1243) - harvester_node: Loaded 249 historical daily returns.
+2026-07-04 19:01:58,517 [INFO] (agent_workflow.py:1253) - harvester_node: Calculated Beta against Nifty 50: 1.5236
+2026-07-04 19:01:58,517 [INFO] (agent_workflow.py:1266) - narrative_node: Executing credit ratings & announcement review for: BAJFINANCE
+2026-07-04 19:01:58,536 [INFO] (agent_workflow.py:1294) - narrative_node: CAR is 15.00% (>= 15%). Qualitative alpha Ke penalty capped at 75 bps.
+2026-07-04 19:01:58,538 [INFO] (agent_workflow.py:1300) - narrative_node: Completed. AD-CoT Analyst Cost of Equity (Ke) penalty alpha: 75 bps
+2026-07-04 19:01:58,540 [INFO] (agent_workflow.py:1356) - macro_node: Checking commodity and forecaster macro stress signals for: BAJFINANCE
+2026-07-04 19:01:59,015 [INFO] (agent_workflow.py:1445) - macro_node: Completed. Shock flag: True, Cost of Equity (Ke) macro overlay penalty: 50 bps, Consensus price target: INR 1072.22
+2026-07-04 19:01:59,015 [INFO] (agent_workflow.py:1588) - calculator_node: Starting bfsi calculations for symbol: BAJFINANCE
+2026-07-04 19:01:59,027 [WARNING] (agent_workflow.py:1998) - calculator_node: [OPTIMIZATION DIAGNOSTIC TRACE] Gap threshold exceeded (63.16% > 35.0%). Consensus Target: INR 1072.22 | Intrinsic Value: INR 394.96. Key Sensitivities: Cost of Equity (Ke) is 16.75%, perpetuity growth rate (g) is 4.00%, Beta is 1.52, Borrowings debt value is INR 0.00.
+2026-07-04 19:01:59,099 [INFO] (agent_workflow.py:130) - Cache WRITE for key 'company:BAJFINANCE:appraisal'
+2026-07-04 19:01:59,109 [INFO] (agent_workflow.py:2136) - calculator_node: Completed. Intrinsic Share Value: INR 394.96 (Consensus Gap: 63.16%). Solvency Zone: Safe Zone. VaR 95%: 8.66%
+2026-07-04 19:04:04,796 [INFO] (agent_workflow.py:70) - clean_environment_api_keys: Both GOOGLE_API_KEY and GEMINI_API_KEY were set. Cleared GOOGLE_API_KEY to prioritize GEMINI_API_KEY.
+2026-07-04 19:04:04,907 [INFO] (app.py:39) - app: Both GOOGLE_API_KEY and GEMINI_API_KEY were set. Cleared GOOGLE_API_KEY to prioritize GEMINI_API_KEY.
+2026-07-04 19:04:05,643 [INFO] (agent_workflow.py:178) - fetch_gsec_yield_with_search: Running search query: India 10-Year Government Bond Yield live price moneycontrol
+2026-07-04 19:04:07,506 [INFO] (agent_workflow.py:183) - fetch_gsec_yield_with_search: Extracted yield from search snippet: 0.0712
+2026-07-04 19:04:07,531 [INFO] (agent_workflow.py:108) - Cache HIT for key 'macro:india_erp' (age: 0.10 hours)
+2026-07-04 19:04:07,535 [INFO] (agent_workflow.py:294) - Using cached baseline Equity Risk Premium.
+2026-07-04 19:04:10,289 [INFO] (agent_workflow.py:946) - supervisor_node: Initiating sector profiling & cache lookup for symbol: ABB
+2026-07-04 19:04:11,199 [INFO] (agent_workflow.py:108) - Cache HIT for key 'company:ABB:appraisal' (age: 0.05 hours)
+2026-07-04 19:04:11,206 [INFO] (agent_workflow.py:974) - Supervisor: Found cached appraisal for ABB. Short-circuiting directly to calculator_node.
+2026-07-04 19:04:11,214 [INFO] (agent_workflow.py:1644) - calculator_node: Restoring cached appraisal calculations.
+2026-07-04 19:04:58,875 [INFO] (agent_workflow.py:946) - supervisor_node: Initiating sector profiling & cache lookup for symbol: ABB
+2026-07-04 19:05:02,499 [INFO] (agent_workflow.py:108) - Cache HIT for key 'company:ABB:appraisal' (age: 0.07 hours)
+2026-07-04 19:05:02,509 [INFO] (agent_workflow.py:974) - Supervisor: Found cached appraisal for ABB. Short-circuiting directly to calculator_node.
+2026-07-04 19:05:02,519 [INFO] (agent_workflow.py:1644) - calculator_node: Restoring cached appraisal calculations.
+2026-07-04 19:07:34,788 [INFO] (agent_workflow.py:70) - clean_environment_api_keys: Both GOOGLE_API_KEY and GEMINI_API_KEY were set. Cleared GOOGLE_API_KEY to prioritize GEMINI_API_KEY.
+2026-07-04 19:07:35,013 [INFO] (app.py:39) - app: Both GOOGLE_API_KEY and GEMINI_API_KEY were set. Cleared GOOGLE_API_KEY to prioritize GEMINI_API_KEY.
+2026-07-04 19:07:35,966 [INFO] (agent_workflow.py:178) - fetch_gsec_yield_with_search: Running search query: India 10-Year Government Bond Yield live price moneycontrol
+2026-07-04 19:07:38,517 [INFO] (agent_workflow.py:183) - fetch_gsec_yield_with_search: Extracted yield from search snippet: 0.0712
+2026-07-04 19:07:38,545 [INFO] (agent_workflow.py:108) - Cache HIT for key 'macro:india_erp' (age: 0.16 hours)
+2026-07-04 19:07:38,548 [INFO] (agent_workflow.py:294) - Using cached baseline Equity Risk Premium.
+2026-07-04 19:08:54,813 [INFO] (agent_workflow.py:946) - supervisor_node: Initiating sector profiling & cache lookup for symbol: ABB
+2026-07-04 19:08:56,288 [INFO] (agent_workflow.py:108) - Cache HIT for key 'company:ABB:appraisal' (age: 0.13 hours)
+2026-07-04 19:08:56,288 [INFO] (agent_workflow.py:974) - Supervisor: Found cached appraisal for ABB. Short-circuiting directly to calculator_node.
+2026-07-04 19:08:56,300 [INFO] (agent_workflow.py:1644) - calculator_node: Restoring cached appraisal calculations.
+2026-07-04 19:09:21,673 [INFO] (report_generator.py:799) - generate_pdf: Rendering Jinja2 template for symbol: ABB
+2026-07-04 19:09:21,825 [INFO] (report_generator.py:810) - generate_pdf: Launching Playwright headless Chromium...
+2026-07-04 19:09:29,688 [INFO] (report_generator.py:823) - generate_pdf: Compiling and saving print-ready PDF to: C:\Users\PRATEE~1\AppData\Local\Temp\tmp4prkvv0_\ABB_credit_dossier.pdf
+2026-07-04 19:09:32,460 [INFO] (report_generator.py:833) - generate_pdf: Print-ready credit dossier PDF compiled successfully at: C:\Users\PRATEE~1\AppData\Local\Temp\tmp4prkvv0_\ABB_credit_dossier.pdf
+2026-07-04 19:17:15,598 [INFO] (agent_workflow.py:70) - clean_environment_api_keys: Both GOOGLE_API_KEY and GEMINI_API_KEY were set. Cleared GOOGLE_API_KEY to prioritize GEMINI_API_KEY.
+2026-07-04 19:17:15,715 [INFO] (app.py:39) - app: Both GOOGLE_API_KEY and GEMINI_API_KEY were set. Cleared GOOGLE_API_KEY to prioritize GEMINI_API_KEY.
+2026-07-04 19:17:16,328 [INFO] (agent_workflow.py:178) - fetch_gsec_yield_with_search: Running search query: India 10-Year Government Bond Yield live price moneycontrol
+2026-07-04 19:17:18,248 [INFO] (agent_workflow.py:183) - fetch_gsec_yield_with_search: Extracted yield from search snippet: 0.0712
+2026-07-04 19:17:18,263 [INFO] (agent_workflow.py:108) - Cache HIT for key 'macro:india_erp' (age: 0.32 hours)
+2026-07-04 19:17:18,267 [INFO] (agent_workflow.py:294) - Using cached baseline Equity Risk Premium.
+2026-07-04 19:17:26,810 [INFO] (app.py:39) - app: Both GOOGLE_API_KEY and GEMINI_API_KEY were set. Cleared GOOGLE_API_KEY to prioritize GEMINI_API_KEY.
+2026-07-04 19:17:26,865 [INFO] (agent_workflow.py:178) - fetch_gsec_yield_with_search: Running search query: India 10-Year Government Bond Yield live price moneycontrol
+2026-07-04 19:17:28,634 [INFO] (agent_workflow.py:183) - fetch_gsec_yield_with_search: Extracted yield from search snippet: 0.0712
+2026-07-04 19:17:28,678 [INFO] (agent_workflow.py:108) - Cache HIT for key 'macro:india_erp' (age: 0.32 hours)
+2026-07-04 19:17:28,683 [INFO] (agent_workflow.py:294) - Using cached baseline Equity Risk Premium.
+2026-07-04 19:17:30,726 [INFO] (agent_workflow.py:946) - supervisor_node: Initiating sector profiling & cache lookup for symbol: 360ONE
+2026-07-04 19:17:31,907 [INFO] (agent_workflow.py:113) - Cache MISS for key 'company:360ONE:appraisal'
+2026-07-04 19:17:31,920 [INFO] (agent_workflow.py:108) - Cache HIT for key 'macro:india_10y_gsec' (age: 0.32 hours)
+2026-07-04 19:17:31,924 [INFO] (agent_workflow.py:257) - Using cached 10Y G-Sec yield.
+2026-07-04 19:17:31,936 [INFO] (agent_workflow.py:108) - Cache HIT for key 'macro:india_erp' (age: 0.32 hours)
+2026-07-04 19:17:31,942 [INFO] (agent_workflow.py:294) - Using cached baseline Equity Risk Premium.
+2026-07-04 19:17:31,952 [INFO] (agent_workflow.py:108) - Cache HIT for key 'macro:brent_crude_30d_shift' (age: 0.32 hours)
+2026-07-04 19:17:31,957 [INFO] (agent_workflow.py:247) - Using cached Brent Crude 30-day shift.
+2026-07-04 19:17:31,958 [INFO] (agent_workflow.py:993) - supervisor_node: Harvesting raw Screener elements for guardrail sector check...
+2026-07-04 19:17:31,958 [INFO] (agent_workflow.py:515) - fetch_screener_data: Initializing Screener harvesting for symbol: 360ONE (sessionid: None)
+2026-07-04 19:17:31,958 [INFO] (agent_workflow.py:528) - fetch_screener_data: Requesting consolidated page: https://www.screener.in/company/360ONE/consolidated/
+2026-07-04 19:17:32,497 [INFO] (agent_workflow.py:547) - fetch_screener_data: Successfully fetched page (length=192854). Parsing HTML...
+2026-07-04 19:17:32,679 [INFO] (agent_workflow.py:792) - fetch_screener_data: peers_table found=False, peers parsed=0
+2026-07-04 19:17:35,575 [INFO] (agent_workflow.py:1027) - supervisor_node: Guardrail check metadata text:  Mock Response Financial Services Stockbroking & Allied 360 ONE WAM Ltd
+2026-07-04 19:17:35,579 [INFO] (agent_workflow.py:1058) - Programmatic Routing Filter hit: Hardcoding 'bfsi' route and skipping classification agent.
+2026-07-04 19:17:35,579 [INFO] (agent_workflow.py:1130) - supervisor_node: Completed. Sector Type: bfsi, Route: bfsi, Years Horizon: 10, perpetuity_growth_rate: 0.0400
+2026-07-04 19:17:35,592 [INFO] (agent_workflow.py:1145) - harvester_node: Harvesting financials for symbol: 360ONE (Type: bfsi)
+2026-07-04 19:17:35,592 [INFO] (agent_workflow.py:1160) - harvester_node: Mapped 'Interest' as 'Interest Earned'
+2026-07-04 19:17:35,605 [INFO] (agent_workflow.py:1166) - harvester_node: Mapped 'Expenses' as 'Interest Expended'
+2026-07-04 19:17:35,608 [INFO] (agent_workflow.py:1175) - harvester_node: 'Provisions' row not found. Initialized with zeros.
+2026-07-04 19:17:35,608 [INFO] (agent_workflow.py:1188) - harvester_node: Calculated 'Net Interest Income (NII)' from interest earned and expended.
+2026-07-04 19:17:35,608 [INFO] (agent_workflow.py:1228) - harvester_node: BFSI ratios parsed - CAR: 15.00%, CASA: 40.00%, Gross NPA: 2.50%, Net NPA: 0.60%
+2026-07-04 19:17:35,608 [INFO] (agent_workflow.py:1283) - harvester_node: Ingested statements for: 360ONE. Normalised Crores to absolute INR.
+2026-07-04 19:17:35,782 [INFO] (agent_workflow.py:1289) - harvester_node: Fetching daily returns for 360ONE.NS from yfinance...
+2026-07-04 19:17:37,857 [INFO] (agent_workflow.py:1302) - harvester_node: Loaded 248 historical daily returns.
+2026-07-04 19:17:38,025 [INFO] (agent_workflow.py:1312) - harvester_node: Calculated Beta against Nifty 50: 1.3305
+2026-07-04 19:17:38,025 [INFO] (agent_workflow.py:1325) - narrative_node: Executing credit ratings & announcement review for: 360ONE
+2026-07-04 19:17:38,062 [INFO] (agent_workflow.py:1353) - narrative_node: CAR is 15.00% (>= 15%). Qualitative alpha Ke penalty capped at 75 bps.
+2026-07-04 19:17:38,064 [INFO] (agent_workflow.py:1359) - narrative_node: Completed. AD-CoT Analyst Cost of Equity (Ke) penalty alpha: 75 bps
+2026-07-04 19:17:38,067 [INFO] (agent_workflow.py:1415) - macro_node: Checking commodity and forecaster macro stress signals for: 360ONE
+2026-07-04 19:17:38,426 [INFO] (agent_workflow.py:1504) - macro_node: Completed. Shock flag: True, Cost of Equity (Ke) macro overlay penalty: 50 bps, Consensus price target: INR 1322.45
+2026-07-04 19:17:38,440 [INFO] (agent_workflow.py:1658) - calculator_node: Starting bfsi calculations for symbol: 360ONE
+2026-07-04 19:17:38,440 [WARNING] (agent_workflow.py:2068) - calculator_node: [OPTIMIZATION DIAGNOSTIC TRACE] Gap threshold exceeded (68.12% > 35.0%). Consensus Target: INR 1322.45 | Intrinsic Value: INR 421.63. Key Sensitivities: Cost of Equity (Ke) is 15.69%, perpetuity growth rate (g) is 4.00%, Beta is 1.33, Borrowings debt value is INR 159,310,000,000.00.
+2026-07-04 19:17:38,487 [INFO] (agent_workflow.py:130) - Cache WRITE for key 'company:360ONE:appraisal'
+2026-07-04 19:17:38,493 [INFO] (agent_workflow.py:2208) - calculator_node: Completed. Intrinsic Share Value: INR 421.63 (Consensus Gap: 68.12%). Solvency Zone: Safe Zone. VaR 95%: 9.21%
+2026-07-04 19:18:16,321 [INFO] (agent_workflow.py:946) - supervisor_node: Initiating sector profiling & cache lookup for symbol: NTPC
+2026-07-04 19:18:18,031 [INFO] (agent_workflow.py:113) - Cache MISS for key 'company:NTPC:appraisal'
+2026-07-04 19:18:18,051 [INFO] (agent_workflow.py:108) - Cache HIT for key 'macro:india_10y_gsec' (age: 0.34 hours)
+2026-07-04 19:18:18,055 [INFO] (agent_workflow.py:257) - Using cached 10Y G-Sec yield.
+2026-07-04 19:18:18,064 [INFO] (agent_workflow.py:108) - Cache HIT for key 'macro:india_erp' (age: 0.34 hours)
+2026-07-04 19:18:18,071 [INFO] (agent_workflow.py:294) - Using cached baseline Equity Risk Premium.
+2026-07-04 19:18:18,075 [INFO] (agent_workflow.py:108) - Cache HIT for key 'macro:brent_crude_30d_shift' (age: 0.34 hours)
+2026-07-04 19:18:18,075 [INFO] (agent_workflow.py:247) - Using cached Brent Crude 30-day shift.
+2026-07-04 19:18:18,075 [INFO] (agent_workflow.py:993) - supervisor_node: Harvesting raw Screener elements for guardrail sector check...
+2026-07-04 19:18:18,075 [INFO] (agent_workflow.py:515) - fetch_screener_data: Initializing Screener harvesting for symbol: NTPC (sessionid: None)
+2026-07-04 19:18:18,075 [INFO] (agent_workflow.py:528) - fetch_screener_data: Requesting consolidated page: https://www.screener.in/company/NTPC/consolidated/
+2026-07-04 19:18:18,584 [INFO] (agent_workflow.py:547) - fetch_screener_data: Successfully fetched page (length=209704). Parsing HTML...
+2026-07-04 19:18:18,781 [INFO] (agent_workflow.py:792) - fetch_screener_data: peers_table found=False, peers parsed=0
+2026-07-04 19:18:19,216 [INFO] (agent_workflow.py:493) - fetch_tickertape_info: TickerTape resolved info for symbol: NTPC
+2026-07-04 19:18:20,785 [INFO] (agent_workflow.py:1027) - supervisor_node: Guardrail check metadata text:  Mock Response Power Power Generation NTPC Ltd   
+2026-07-04 19:18:20,789 [INFO] (agent_workflow.py:1067) - Programmatic Routing Filter hit: Hardcoding 'manufacturing' route and skipping classification agent.
+2026-07-04 19:18:20,790 [INFO] (agent_workflow.py:1130) - supervisor_node: Completed. Sector Type: manufacturing, Route: manufacturing, Years Horizon: 10, perpetuity_growth_rate: 0.0393
+2026-07-04 19:18:20,792 [INFO] (agent_workflow.py:1145) - harvester_node: Harvesting financials for symbol: NTPC (Type: manufacturing)
+2026-07-04 19:18:20,801 [INFO] (agent_workflow.py:1283) - harvester_node: Ingested statements for: NTPC. Normalised Crores to absolute INR.
+2026-07-04 19:18:20,801 [INFO] (agent_workflow.py:1289) - harvester_node: Fetching daily returns for NTPC.NS from yfinance...
+2026-07-04 19:18:21,716 [INFO] (agent_workflow.py:1302) - harvester_node: Loaded 249 historical daily returns.
+2026-07-04 19:18:21,890 [INFO] (agent_workflow.py:1312) - harvester_node: Calculated Beta against Nifty 50: 0.5347
+2026-07-04 19:18:21,894 [INFO] (agent_workflow.py:1325) - narrative_node: Executing credit ratings & announcement review for: NTPC
+2026-07-04 19:18:21,915 [INFO] (agent_workflow.py:1359) - narrative_node: Completed. AD-CoT Analyst WACC penalty alpha: 150 bps
+2026-07-04 19:18:21,915 [INFO] (agent_workflow.py:1415) - macro_node: Checking commodity and forecaster macro stress signals for: NTPC
+2026-07-04 19:18:22,528 [INFO] (agent_workflow.py:1504) - macro_node: Completed. Shock flag: True, WACC macro overlay penalty: 50 bps, Consensus price target: INR 437.11
+2026-07-04 19:18:22,534 [INFO] (agent_workflow.py:1658) - calculator_node: Starting manufacturing calculations for symbol: NTPC
+2026-07-04 19:18:22,546 [WARNING] (agent_workflow.py:2068) - calculator_node: [OPTIMIZATION DIAGNOSTIC TRACE] Gap threshold exceeded (195.33% > 35.0%). Consensus Target: INR 437.11 | Intrinsic Value: INR -416.69. Key Sensitivities: WACC/Discount Rate is 10.01%, perpetuity growth rate (g) is 3.93%, Beta is 0.53, Borrowings debt value is INR 2,710,050,000,000.00.
+2026-07-04 19:18:22,624 [INFO] (agent_workflow.py:130) - Cache WRITE for key 'company:NTPC:appraisal'
+2026-07-04 19:18:22,639 [INFO] (agent_workflow.py:2208) - calculator_node: Completed. Intrinsic Share Value: INR -416.69 (Consensus Gap: 195.33%). Solvency Zone: Grey Zone. VaR 95%: 5.58%
+2026-07-04 19:18:28,298 [INFO] (agent_workflow.py:946) - supervisor_node: Initiating sector profiling & cache lookup for symbol: NTPC
+2026-07-04 19:18:29,126 [INFO] (agent_workflow.py:108) - Cache HIT for key 'company:NTPC:appraisal' (age: 0.00 hours)
+2026-07-04 19:18:29,126 [INFO] (agent_workflow.py:974) - Supervisor: Found cached appraisal for NTPC. Short-circuiting directly to calculator_node.
+2026-07-04 19:18:29,142 [INFO] (agent_workflow.py:1644) - calculator_node: Restoring cached appraisal calculations.
+2026-07-04 19:18:40,891 [INFO] (app.py:39) - app: Both GOOGLE_API_KEY and GEMINI_API_KEY were set. Cleared GOOGLE_API_KEY to prioritize GEMINI_API_KEY.
+2026-07-04 19:18:40,924 [INFO] (agent_workflow.py:178) - fetch_gsec_yield_with_search: Running search query: India 10-Year Government Bond Yield live price moneycontrol
+2026-07-04 19:18:44,965 [INFO] (agent_workflow.py:183) - fetch_gsec_yield_with_search: Extracted yield from search snippet: 0.0712
+2026-07-04 19:18:45,001 [INFO] (agent_workflow.py:108) - Cache HIT for key 'macro:india_erp' (age: 0.35 hours)
+2026-07-04 19:18:45,009 [INFO] (agent_workflow.py:294) - Using cached baseline Equity Risk Premium.
+2026-07-04 19:18:45,092 [INFO] (agent_workflow.py:946) - supervisor_node: Initiating sector profiling & cache lookup for symbol: NTPC
+2026-07-04 19:18:48,059 [INFO] (agent_workflow.py:108) - Cache HIT for key 'company:NTPC:appraisal' (age: 0.01 hours)
+2026-07-04 19:18:48,062 [INFO] (agent_workflow.py:974) - Supervisor: Found cached appraisal for NTPC. Short-circuiting directly to calculator_node.
+2026-07-04 19:18:48,066 [INFO] (agent_workflow.py:1644) - calculator_node: Restoring cached appraisal calculations.
+2026-07-04 19:19:05,101 [INFO] (report_generator.py:799) - generate_pdf: Rendering Jinja2 template for symbol: NTPC
+2026-07-04 19:19:05,185 [INFO] (report_generator.py:810) - generate_pdf: Launching Playwright headless Chromium...
+2026-07-04 19:19:16,856 [INFO] (report_generator.py:823) - generate_pdf: Compiling and saving print-ready PDF to: C:\Users\PRATEE~1\AppData\Local\Temp\tmpz1hwhdt1\NTPC_credit_dossier.pdf
+2026-07-04 19:19:18,820 [INFO] (report_generator.py:833) - generate_pdf: Print-ready credit dossier PDF compiled successfully at: C:\Users\PRATEE~1\AppData\Local\Temp\tmpz1hwhdt1\NTPC_credit_dossier.pdf
+2026-07-04 19:21:15,456 [INFO] (agent_workflow.py:70) - clean_environment_api_keys: Both GOOGLE_API_KEY and GEMINI_API_KEY were set. Cleared GOOGLE_API_KEY to prioritize GEMINI_API_KEY.
+2026-07-04 19:21:16,889 [INFO] (agent_workflow.py:946) - supervisor_node: Initiating sector profiling & cache lookup for symbol: MOTHERSON
+2026-07-04 19:21:18,216 [INFO] (agent_workflow.py:113) - Cache MISS for key 'company:MOTHERSON:appraisal'
+2026-07-04 19:21:18,233 [INFO] (agent_workflow.py:108) - Cache HIT for key 'macro:india_10y_gsec' (age: 0.39 hours)
+2026-07-04 19:21:18,235 [INFO] (agent_workflow.py:257) - Using cached 10Y G-Sec yield.
+2026-07-04 19:21:18,245 [INFO] (agent_workflow.py:108) - Cache HIT for key 'macro:india_erp' (age: 0.39 hours)
+2026-07-04 19:21:18,249 [INFO] (agent_workflow.py:294) - Using cached baseline Equity Risk Premium.
+2026-07-04 19:21:18,257 [INFO] (agent_workflow.py:108) - Cache HIT for key 'macro:brent_crude_30d_shift' (age: 0.39 hours)
+2026-07-04 19:21:18,260 [INFO] (agent_workflow.py:247) - Using cached Brent Crude 30-day shift.
+2026-07-04 19:21:18,260 [INFO] (agent_workflow.py:993) - supervisor_node: Harvesting raw Screener elements for guardrail sector check...
+2026-07-04 19:21:18,262 [INFO] (agent_workflow.py:515) - fetch_screener_data: Initializing Screener harvesting for symbol: MOTHERSON (sessionid: None)
+2026-07-04 19:21:18,263 [INFO] (agent_workflow.py:528) - fetch_screener_data: Requesting consolidated page: https://www.screener.in/company/MOTHERSON/consolidated/
+2026-07-04 19:21:18,739 [INFO] (agent_workflow.py:547) - fetch_screener_data: Successfully fetched page (length=222703). Parsing HTML...
+2026-07-04 19:21:18,890 [INFO] (agent_workflow.py:792) - fetch_screener_data: peers_table found=False, peers parsed=0
+2026-07-04 19:21:20,642 [INFO] (agent_workflow.py:1027) - supervisor_node: Guardrail check metadata text:  Mock Response Automobile and Auto Components Auto Components & Equipments Samvardhana Motherson International Ltd
+2026-07-04 19:21:20,642 [INFO] (agent_workflow.py:1081) - Calling supervisor_agent for sector classification...
+2026-07-04 19:21:20,682 [INFO] (agent_workflow.py:1084) - supervisor_agent output: heavy industry / manufacturing / cyclical (asset-heavy)
+2026-07-04 19:21:20,684 [INFO] (agent_workflow.py:1130) - supervisor_node: Completed. Sector Type: manufacturing, Route: manufacturing, Years Horizon: 10, perpetuity_growth_rate: 0.0393
+2026-07-04 19:21:20,688 [INFO] (agent_workflow.py:1145) - harvester_node: Harvesting financials for symbol: MOTHERSON (Type: manufacturing)
+2026-07-04 19:21:20,696 [INFO] (agent_workflow.py:1283) - harvester_node: Ingested statements for: MOTHERSON. Normalised Crores to absolute INR.
+2026-07-04 19:21:20,698 [INFO] (agent_workflow.py:1289) - harvester_node: Fetching daily returns for MOTHERSON.NS from yfinance...
+2026-07-04 19:21:22,598 [INFO] (agent_workflow.py:1302) - harvester_node: Loaded 249 historical daily returns.
+2026-07-04 19:21:28,110 [INFO] (agent_workflow.py:1312) - harvester_node: Calculated Beta against Nifty 50: 1.6924
+2026-07-04 19:21:28,110 [INFO] (agent_workflow.py:1325) - narrative_node: Executing credit ratings & announcement review for: MOTHERSON
+2026-07-04 19:21:28,133 [INFO] (agent_workflow.py:1359) - narrative_node: Completed. AD-CoT Analyst WACC penalty alpha: 150 bps
+2026-07-04 19:21:28,135 [INFO] (agent_workflow.py:1415) - macro_node: Checking commodity and forecaster macro stress signals for: MOTHERSON
+2026-07-04 19:21:29,092 [INFO] (agent_workflow.py:1504) - macro_node: Completed. Shock flag: True, WACC macro overlay penalty: 50 bps, Consensus price target: INR 152.86
+2026-07-04 19:21:29,092 [INFO] (agent_workflow.py:1668) - calculator_node: Starting manufacturing calculations for symbol: MOTHERSON
+2026-07-04 19:21:29,092 [WARNING] (agent_workflow.py:2086) - calculator_node: [OPTIMIZATION DIAGNOSTIC TRACE] Gap threshold exceeded (87.16% > 35.0%). Consensus Target: INR 152.86 | Intrinsic Value: INR 19.63. Key Sensitivities: WACC/Discount Rate is 15.20%, perpetuity growth rate (g) is 3.93%, Beta is 1.69, Borrowings debt value is INR 191,700,000,000.00.
+2026-07-04 19:21:29,132 [INFO] (agent_workflow.py:130) - Cache WRITE for key 'company:MOTHERSON:appraisal'
+2026-07-04 19:21:29,138 [INFO] (agent_workflow.py:2226) - calculator_node: Completed. Intrinsic Share Value: INR 19.63 (Consensus Gap: 87.16%). Solvency Zone: Safe Zone. VaR 95%: 9.42%
+2026-07-04 19:30:36,783 [INFO] (agent_workflow.py:70) - clean_environment_api_keys: Both GOOGLE_API_KEY and GEMINI_API_KEY were set. Cleared GOOGLE_API_KEY to prioritize GEMINI_API_KEY.
+2026-07-04 19:30:40,240 [INFO] (agent_workflow.py:946) - supervisor_node: Initiating sector profiling & cache lookup for symbol: TCS
+2026-07-04 19:30:40,972 [INFO] (agent_workflow.py:113) - Cache MISS for key 'company:TCS:appraisal'
+2026-07-04 19:30:40,986 [INFO] (agent_workflow.py:108) - Cache HIT for key 'macro:india_10y_gsec' (age: 0.54 hours)
+2026-07-04 19:30:40,992 [INFO] (agent_workflow.py:257) - Using cached 10Y G-Sec yield.
+2026-07-04 19:30:41,007 [INFO] (agent_workflow.py:108) - Cache HIT for key 'macro:india_erp' (age: 0.54 hours)
+2026-07-04 19:30:41,013 [INFO] (agent_workflow.py:294) - Using cached baseline Equity Risk Premium.
+2026-07-04 19:30:41,031 [INFO] (agent_workflow.py:108) - Cache HIT for key 'macro:brent_crude_30d_shift' (age: 0.54 hours)
+2026-07-04 19:30:41,035 [INFO] (agent_workflow.py:247) - Using cached Brent Crude 30-day shift.
+2026-07-04 19:30:41,035 [INFO] (agent_workflow.py:993) - supervisor_node: Harvesting raw Screener elements for guardrail sector check...
+2026-07-04 19:30:41,037 [INFO] (agent_workflow.py:515) - fetch_screener_data: Initializing Screener harvesting for symbol: TCS (sessionid: None)
+2026-07-04 19:30:41,039 [INFO] (agent_workflow.py:528) - fetch_screener_data: Requesting consolidated page: https://www.screener.in/company/TCS/consolidated/
+2026-07-04 19:30:41,492 [INFO] (agent_workflow.py:547) - fetch_screener_data: Successfully fetched page (length=233484). Parsing HTML...
+2026-07-04 19:30:41,730 [INFO] (agent_workflow.py:792) - fetch_screener_data: peers_table found=False, peers parsed=0
+2026-07-04 19:30:42,091 [INFO] (agent_workflow.py:493) - fetch_tickertape_info: TickerTape resolved info for symbol: TCS
+2026-07-04 19:30:45,552 [INFO] (agent_workflow.py:1027) - supervisor_node: Guardrail check metadata text:  Information Technology Computers - Software TCS Ltd Information Technology Computers - Software & Consulting Tata Consultancy Services Ltd   
+2026-07-04 19:30:45,552 [INFO] (agent_workflow.py:1061) - Programmatic Routing Filter hit: Hardcoding 'tech_services' route and skipping classification agent.
+2026-07-04 19:30:45,552 [INFO] (agent_workflow.py:1130) - supervisor_node: Completed. Sector Type: tech_services, Route: tech_services, Years Horizon: 5, perpetuity_growth_rate: 0.0393
+2026-07-04 19:30:45,562 [INFO] (agent_workflow.py:1145) - harvester_node: Harvesting financials for symbol: TCS (Type: tech_services)
+2026-07-04 19:30:45,562 [INFO] (agent_workflow.py:1280) - harvester_node: Extracted tech services SG&A expenditure: INR 0.00
+2026-07-04 19:30:45,562 [INFO] (agent_workflow.py:1283) - harvester_node: Ingested statements for: TCS. Normalised Crores to absolute INR.
+2026-07-04 19:30:45,776 [INFO] (agent_workflow.py:1289) - harvester_node: Fetching daily returns for TCS.NS from yfinance...
+2026-07-04 19:30:46,756 [INFO] (agent_workflow.py:1302) - harvester_node: Loaded 249 historical daily returns.
+2026-07-04 19:30:46,915 [INFO] (agent_workflow.py:1312) - harvester_node: Calculated Beta against Nifty 50: 0.8559
+2026-07-04 19:30:46,915 [INFO] (agent_workflow.py:1325) - narrative_node: Executing credit ratings & announcement review for: TCS
+2026-07-04 19:30:46,939 [INFO] (agent_workflow.py:1359) - narrative_node: Completed. AD-CoT Analyst WACC penalty alpha: 50 bps
+2026-07-04 19:30:46,939 [INFO] (agent_workflow.py:1415) - macro_node: Checking commodity and forecaster macro stress signals for: TCS
+2026-07-04 19:30:47,312 [INFO] (agent_workflow.py:1504) - macro_node: Completed. Shock flag: True, WACC macro overlay penalty: 50 bps, Consensus price target: INR 2900.00
+2026-07-04 19:30:47,314 [INFO] (agent_workflow.py:1694) - calculator_node: Starting tech_services calculations for symbol: TCS
+2026-07-04 19:30:47,322 [INFO] (agent_workflow.py:1951) - calculator_node: Tech services tracking. SG&A: INR 80106.30 Cr, Human Capital Cost: INR 133510.50 Cr
+2026-07-04 19:30:47,324 [WARNING] (agent_workflow.py:2114) - calculator_node: [OPTIMIZATION DIAGNOSTIC TRACE] Gap threshold exceeded (41.46% > 35.0%). Consensus Target: INR 2900.00 | Intrinsic Value: INR 1697.59. Key Sensitivities: WACC/Discount Rate is 12.33%, perpetuity growth rate (g) is 3.93%, Beta is 0.86, Borrowings debt value is INR 112,830,000,000.00.
+2026-07-04 19:30:47,384 [INFO] (agent_workflow.py:130) - Cache WRITE for key 'company:TCS:appraisal'
+2026-07-04 19:30:47,392 [INFO] (agent_workflow.py:2255) - calculator_node: Completed. Intrinsic Share Value: INR 1697.59 (Consensus Gap: 41.46%). Solvency Zone: Safe Zone. VaR 95%: 9.76%
+2026-07-04 19:30:47,399 [INFO] (report_generator.py:799) - generate_pdf: Rendering Jinja2 template for symbol: TCS
+2026-07-04 19:30:47,471 [INFO] (report_generator.py:810) - generate_pdf: Launching Playwright headless Chromium...
+2026-07-04 19:30:58,099 [INFO] (report_generator.py:823) - generate_pdf: Compiling and saving print-ready PDF to: TCS_credit_dossier.pdf
+2026-07-04 19:30:59,808 [INFO] (report_generator.py:833) - generate_pdf: Print-ready credit dossier PDF compiled successfully at: TCS_credit_dossier.pdf
+2026-07-04 19:30:59,816 [INFO] (agent_workflow.py:946) - supervisor_node: Initiating sector profiling & cache lookup for symbol: HDFCBANK
+2026-07-04 19:31:01,436 [INFO] (agent_workflow.py:108) - Cache HIT for key 'company:HDFCBANK:appraisal' (age: 0.55 hours)
+2026-07-04 19:31:01,436 [INFO] (agent_workflow.py:974) - Supervisor: Found cached appraisal for HDFCBANK. Short-circuiting directly to calculator_node.
+2026-07-04 19:31:01,436 [INFO] (agent_workflow.py:1669) - calculator_node: Restoring cached appraisal calculations.
+2026-07-04 19:31:01,451 [INFO] (report_generator.py:799) - generate_pdf: Rendering Jinja2 template for symbol: HDFCBANK
+2026-07-04 19:31:01,537 [INFO] (report_generator.py:810) - generate_pdf: Launching Playwright headless Chromium...
+2026-07-04 19:31:15,762 [INFO] (report_generator.py:823) - generate_pdf: Compiling and saving print-ready PDF to: HDFCBANK_credit_dossier.pdf
+2026-07-04 19:31:17,372 [INFO] (report_generator.py:833) - generate_pdf: Print-ready credit dossier PDF compiled successfully at: HDFCBANK_credit_dossier.pdf
+2026-07-04 19:31:17,372 [INFO] (agent_workflow.py:946) - supervisor_node: Initiating sector profiling & cache lookup for symbol: SUNPHARMA
+2026-07-04 19:31:19,174 [INFO] (agent_workflow.py:108) - Cache HIT for key 'company:SUNPHARMA:appraisal' (age: 0.55 hours)
+2026-07-04 19:31:19,174 [INFO] (agent_workflow.py:974) - Supervisor: Found cached appraisal for SUNPHARMA. Short-circuiting directly to calculator_node.
+2026-07-04 19:31:19,174 [INFO] (agent_workflow.py:1669) - calculator_node: Restoring cached appraisal calculations.
+2026-07-04 19:31:19,185 [INFO] (report_generator.py:799) - generate_pdf: Rendering Jinja2 template for symbol: SUNPHARMA
+2026-07-04 19:31:19,326 [INFO] (report_generator.py:810) - generate_pdf: Launching Playwright headless Chromium...
+2026-07-04 19:31:29,828 [INFO] (report_generator.py:823) - generate_pdf: Compiling and saving print-ready PDF to: SUNPHARMA_credit_dossier.pdf
+2026-07-04 19:31:31,444 [INFO] (report_generator.py:833) - generate_pdf: Print-ready credit dossier PDF compiled successfully at: SUNPHARMA_credit_dossier.pdf
+2026-07-04 19:31:31,444 [INFO] (agent_workflow.py:946) - supervisor_node: Initiating sector profiling & cache lookup for symbol: INFY
+2026-07-04 19:31:33,356 [INFO] (agent_workflow.py:108) - Cache HIT for key 'company:INFY:appraisal' (age: 0.55 hours)
+2026-07-04 19:31:33,362 [INFO] (agent_workflow.py:974) - Supervisor: Found cached appraisal for INFY. Short-circuiting directly to calculator_node.
+2026-07-04 19:31:33,368 [INFO] (agent_workflow.py:1669) - calculator_node: Restoring cached appraisal calculations.
+2026-07-04 19:31:33,403 [INFO] (agent_workflow.py:946) - supervisor_node: Initiating sector profiling & cache lookup for symbol: INFY
+2026-07-04 19:31:39,413 [INFO] (agent_workflow.py:108) - Cache HIT for key 'company:INFY:appraisal' (age: 0.55 hours)
+2026-07-04 19:31:39,430 [INFO] (agent_workflow.py:974) - Supervisor: Found cached appraisal for INFY. Short-circuiting directly to calculator_node.
+2026-07-04 19:31:39,436 [INFO] (agent_workflow.py:1669) - calculator_node: Restoring cached appraisal calculations.
+2026-07-04 19:37:24,566 [INFO] (agent_workflow.py:70) - clean_environment_api_keys: Both GOOGLE_API_KEY and GEMINI_API_KEY were set. Cleared GOOGLE_API_KEY to prioritize GEMINI_API_KEY.
+2026-07-04 19:37:26,893 [INFO] (agent_workflow.py:946) - supervisor_node: Initiating sector profiling & cache lookup for symbol: TCS
+2026-07-04 19:37:27,765 [INFO] (agent_workflow.py:108) - Cache HIT for key 'company:TCS:appraisal' (age: 0.11 hours)
+2026-07-04 19:37:27,773 [INFO] (agent_workflow.py:974) - Supervisor: Found cached appraisal for TCS. Short-circuiting directly to calculator_node.
+2026-07-04 19:37:27,789 [INFO] (agent_workflow.py:1669) - calculator_node: Restoring cached appraisal calculations.
+2026-07-04 19:37:27,813 [INFO] (report_generator.py:799) - generate_pdf: Rendering Jinja2 template for symbol: TCS
+2026-07-04 19:37:27,973 [INFO] (report_generator.py:810) - generate_pdf: Launching Playwright headless Chromium...
+2026-07-04 19:37:35,281 [INFO] (report_generator.py:823) - generate_pdf: Compiling and saving print-ready PDF to: TCS_credit_dossier.pdf
+2026-07-04 19:37:37,236 [INFO] (report_generator.py:833) - generate_pdf: Print-ready credit dossier PDF compiled successfully at: TCS_credit_dossier.pdf
+2026-07-04 19:37:37,241 [INFO] (agent_workflow.py:946) - supervisor_node: Initiating sector profiling & cache lookup for symbol: HDFCBANK
+2026-07-04 19:37:38,149 [INFO] (agent_workflow.py:108) - Cache HIT for key 'company:HDFCBANK:appraisal' (age: 0.66 hours)
+2026-07-04 19:37:38,149 [INFO] (agent_workflow.py:974) - Supervisor: Found cached appraisal for HDFCBANK. Short-circuiting directly to calculator_node.
+2026-07-04 19:37:38,149 [INFO] (agent_workflow.py:1669) - calculator_node: Restoring cached appraisal calculations.
+2026-07-04 19:37:38,156 [INFO] (report_generator.py:799) - generate_pdf: Rendering Jinja2 template for symbol: HDFCBANK
+2026-07-04 19:37:38,255 [INFO] (report_generator.py:810) - generate_pdf: Launching Playwright headless Chromium...
+2026-07-04 19:37:51,720 [INFO] (report_generator.py:823) - generate_pdf: Compiling and saving print-ready PDF to: HDFCBANK_credit_dossier.pdf
+2026-07-04 19:37:53,424 [INFO] (report_generator.py:833) - generate_pdf: Print-ready credit dossier PDF compiled successfully at: HDFCBANK_credit_dossier.pdf
+2026-07-04 19:37:53,431 [INFO] (agent_workflow.py:946) - supervisor_node: Initiating sector profiling & cache lookup for symbol: SUNPHARMA
+2026-07-04 19:37:54,309 [INFO] (agent_workflow.py:108) - Cache HIT for key 'company:SUNPHARMA:appraisal' (age: 0.66 hours)
+2026-07-04 19:37:54,309 [INFO] (agent_workflow.py:974) - Supervisor: Found cached appraisal for SUNPHARMA. Short-circuiting directly to calculator_node.
+2026-07-04 19:37:54,309 [INFO] (agent_workflow.py:1669) - calculator_node: Restoring cached appraisal calculations.
+2026-07-04 19:37:54,313 [INFO] (report_generator.py:799) - generate_pdf: Rendering Jinja2 template for symbol: SUNPHARMA
+2026-07-04 19:37:54,411 [INFO] (report_generator.py:810) - generate_pdf: Launching Playwright headless Chromium...
+2026-07-04 19:37:59,005 [INFO] (report_generator.py:823) - generate_pdf: Compiling and saving print-ready PDF to: SUNPHARMA_credit_dossier.pdf
+2026-07-04 19:38:00,727 [INFO] (report_generator.py:833) - generate_pdf: Print-ready credit dossier PDF compiled successfully at: SUNPHARMA_credit_dossier.pdf
+2026-07-04 19:38:00,727 [INFO] (agent_workflow.py:946) - supervisor_node: Initiating sector profiling & cache lookup for symbol: INFY
+2026-07-04 19:38:02,662 [INFO] (agent_workflow.py:108) - Cache HIT for key 'company:INFY:appraisal' (age: 0.65 hours)
+2026-07-04 19:38:02,664 [INFO] (agent_workflow.py:974) - Supervisor: Found cached appraisal for INFY. Short-circuiting directly to calculator_node.
+2026-07-04 19:38:02,666 [INFO] (agent_workflow.py:1669) - calculator_node: Restoring cached appraisal calculations.
+2026-07-04 19:38:02,673 [INFO] (agent_workflow.py:946) - supervisor_node: Initiating sector profiling & cache lookup for symbol: INFY
+2026-07-04 19:38:04,328 [INFO] (agent_workflow.py:108) - Cache HIT for key 'company:INFY:appraisal' (age: 0.65 hours)
+2026-07-04 19:38:04,328 [INFO] (agent_workflow.py:974) - Supervisor: Found cached appraisal for INFY. Short-circuiting directly to calculator_node.
+2026-07-04 19:38:04,349 [INFO] (agent_workflow.py:1669) - calculator_node: Restoring cached appraisal calculations.
+2026-07-04 19:44:51,821 [INFO] (agent_workflow.py:70) - clean_environment_api_keys: Both GOOGLE_API_KEY and GEMINI_API_KEY were set. Cleared GOOGLE_API_KEY to prioritize GEMINI_API_KEY.
+2026-07-04 19:44:51,922 [INFO] (app.py:39) - app: Both GOOGLE_API_KEY and GEMINI_API_KEY were set. Cleared GOOGLE_API_KEY to prioritize GEMINI_API_KEY.
+2026-07-04 19:44:52,605 [INFO] (agent_workflow.py:178) - fetch_gsec_yield_with_search: Running search query: India 10-Year Government Bond Yield live price moneycontrol
+2026-07-04 19:44:54,603 [INFO] (agent_workflow.py:183) - fetch_gsec_yield_with_search: Extracted yield from search snippet: 0.0712
+2026-07-04 19:44:54,627 [INFO] (agent_workflow.py:108) - Cache HIT for key 'macro:india_erp' (age: 0.78 hours)
+2026-07-04 19:44:54,634 [INFO] (agent_workflow.py:294) - Using cached baseline Equity Risk Premium.
+2026-07-04 19:45:05,388 [INFO] (agent_workflow.py:946) - supervisor_node: Initiating sector profiling & cache lookup for symbol: ABFRL
+2026-07-04 19:45:14,322 [INFO] (agent_workflow.py:113) - Cache MISS for key 'company:ABFRL:appraisal'
+2026-07-04 19:45:14,330 [INFO] (agent_workflow.py:108) - Cache HIT for key 'macro:india_10y_gsec' (age: 0.79 hours)
+2026-07-04 19:45:14,330 [INFO] (agent_workflow.py:257) - Using cached 10Y G-Sec yield.
+2026-07-04 19:45:14,339 [INFO] (agent_workflow.py:108) - Cache HIT for key 'macro:india_erp' (age: 0.79 hours)
+2026-07-04 19:45:14,339 [INFO] (agent_workflow.py:294) - Using cached baseline Equity Risk Premium.
+2026-07-04 19:45:14,339 [INFO] (agent_workflow.py:108) - Cache HIT for key 'macro:brent_crude_30d_shift' (age: 0.79 hours)
+2026-07-04 19:45:14,350 [INFO] (agent_workflow.py:247) - Using cached Brent Crude 30-day shift.
+2026-07-04 19:45:14,350 [INFO] (agent_workflow.py:993) - supervisor_node: Harvesting raw Screener elements for guardrail sector check...
+2026-07-04 19:45:14,350 [INFO] (agent_workflow.py:515) - fetch_screener_data: Initializing Screener harvesting for symbol: ABFRL (sessionid: None)
+2026-07-04 19:45:14,350 [INFO] (agent_workflow.py:528) - fetch_screener_data: Requesting consolidated page: https://www.screener.in/company/ABFRL/consolidated/
+2026-07-04 19:45:14,892 [INFO] (agent_workflow.py:547) - fetch_screener_data: Successfully fetched page (length=197156). Parsing HTML...
+2026-07-04 19:45:15,188 [INFO] (agent_workflow.py:792) - fetch_screener_data: peers_table found=False, peers parsed=0
+2026-07-04 19:45:18,119 [INFO] (agent_workflow.py:1027) - supervisor_node: Guardrail check metadata text:  Mock Response Consumer Services Speciality Retail Aditya Birla Fashion & Retail Ltd
+2026-07-04 19:45:18,119 [INFO] (agent_workflow.py:1081) - Calling supervisor_agent for sector classification...
+2026-07-04 19:45:18,150 [INFO] (agent_workflow.py:1084) - supervisor_agent output: heavy industry / manufacturing / cyclical (asset-heavy)
+2026-07-04 19:45:18,150 [INFO] (agent_workflow.py:1130) - supervisor_node: Completed. Sector Type: manufacturing, Route: manufacturing, Years Horizon: 10, perpetuity_growth_rate: 0.0393
+2026-07-04 19:45:18,158 [INFO] (agent_workflow.py:1145) - harvester_node: Harvesting financials for symbol: ABFRL (Type: manufacturing)
+2026-07-04 19:45:18,158 [INFO] (agent_workflow.py:1283) - harvester_node: Ingested statements for: ABFRL. Normalised Crores to absolute INR.
+2026-07-04 19:45:18,292 [INFO] (agent_workflow.py:1289) - harvester_node: Fetching daily returns for ABFRL.NS from yfinance...
+2026-07-04 19:45:19,565 [INFO] (agent_workflow.py:1302) - harvester_node: Loaded 249 historical daily returns.
+2026-07-04 19:45:19,776 [INFO] (agent_workflow.py:1312) - harvester_node: Calculated Beta against Nifty 50: 1.5126
+2026-07-04 19:45:19,792 [INFO] (agent_workflow.py:1325) - narrative_node: Executing credit ratings & announcement review for: ABFRL
+2026-07-04 19:45:19,825 [INFO] (agent_workflow.py:1359) - narrative_node: Completed. AD-CoT Analyst WACC penalty alpha: 150 bps
+2026-07-04 19:45:19,825 [INFO] (agent_workflow.py:1415) - macro_node: Checking commodity and forecaster macro stress signals for: ABFRL
+2026-07-04 19:45:20,474 [INFO] (agent_workflow.py:1504) - macro_node: Completed. Shock flag: True, WACC macro overlay penalty: 50 bps, Consensus price target: INR 68.53
+2026-07-04 19:45:20,474 [INFO] (agent_workflow.py:1694) - calculator_node: Starting manufacturing calculations for symbol: ABFRL
+2026-07-04 19:45:20,474 [WARNING] (agent_workflow.py:2114) - calculator_node: [OPTIMIZATION DIAGNOSTIC TRACE] Gap threshold exceeded (95.44% > 35.0%). Consensus Target: INR 68.53 | Intrinsic Value: INR 3.12. Key Sensitivities: WACC/Discount Rate is 12.82%, perpetuity growth rate (g) is 3.93%, Beta is 1.51, Borrowings debt value is INR 61,890,000,000.00.
+2026-07-04 19:45:20,544 [INFO] (agent_workflow.py:130) - Cache WRITE for key 'company:ABFRL:appraisal'
+2026-07-04 19:45:20,544 [INFO] (agent_workflow.py:2255) - calculator_node: Completed. Intrinsic Share Value: INR 3.12 (Consensus Gap: 95.44%). Solvency Zone: Distress Zone. VaR 95%: 12.37%
+2026-07-04 19:45:50,642 [INFO] (agent_workflow.py:946) - supervisor_node: Initiating sector profiling & cache lookup for symbol: AARTIIND
+2026-07-04 19:45:51,562 [INFO] (agent_workflow.py:113) - Cache MISS for key 'company:AARTIIND:appraisal'
+2026-07-04 19:45:51,584 [INFO] (agent_workflow.py:108) - Cache HIT for key 'macro:india_10y_gsec' (age: 0.80 hours)
+2026-07-04 19:45:51,584 [INFO] (agent_workflow.py:257) - Using cached 10Y G-Sec yield.
+2026-07-04 19:45:51,600 [INFO] (agent_workflow.py:108) - Cache HIT for key 'macro:india_erp' (age: 0.80 hours)
+2026-07-04 19:45:51,604 [INFO] (agent_workflow.py:294) - Using cached baseline Equity Risk Premium.
+2026-07-04 19:45:51,607 [INFO] (agent_workflow.py:108) - Cache HIT for key 'macro:brent_crude_30d_shift' (age: 0.80 hours)
+2026-07-04 19:45:51,607 [INFO] (agent_workflow.py:247) - Using cached Brent Crude 30-day shift.
+2026-07-04 19:45:51,620 [INFO] (agent_workflow.py:993) - supervisor_node: Harvesting raw Screener elements for guardrail sector check...
+2026-07-04 19:45:51,620 [INFO] (agent_workflow.py:515) - fetch_screener_data: Initializing Screener harvesting for symbol: AARTIIND (sessionid: None)
+2026-07-04 19:45:51,624 [INFO] (agent_workflow.py:528) - fetch_screener_data: Requesting consolidated page: https://www.screener.in/company/AARTIIND/consolidated/
+2026-07-04 19:45:52,145 [INFO] (agent_workflow.py:547) - fetch_screener_data: Successfully fetched page (length=228968). Parsing HTML...
+2026-07-04 19:45:52,324 [INFO] (agent_workflow.py:792) - fetch_screener_data: peers_table found=False, peers parsed=0
+2026-07-04 19:45:58,284 [WARNING] (agent_workflow.py:875) - google_search: Google Search query failed: HTTPSConnectionPool(host='www.google.com', port=443): Read timed out. (read timeout=5). Trying DuckDuckGo fallback.
+2026-07-04 19:45:58,880 [INFO] (agent_workflow.py:1027) - supervisor_node: Guardrail check metadata text:  Mock Response Chemicals Specialty Chemicals Aarti Industries Ltd
+2026-07-04 19:45:58,880 [INFO] (agent_workflow.py:1067) - Programmatic Routing Filter hit: Hardcoding 'manufacturing' route and skipping classification agent.
+2026-07-04 19:45:58,880 [INFO] (agent_workflow.py:1130) - supervisor_node: Completed. Sector Type: manufacturing, Route: manufacturing, Years Horizon: 10, perpetuity_growth_rate: 0.0393
+2026-07-04 19:45:58,892 [INFO] (agent_workflow.py:1145) - harvester_node: Harvesting financials for symbol: AARTIIND (Type: manufacturing)
+2026-07-04 19:45:58,892 [INFO] (agent_workflow.py:1283) - harvester_node: Ingested statements for: AARTIIND. Normalised Crores to absolute INR.
+2026-07-04 19:45:58,892 [INFO] (agent_workflow.py:1289) - harvester_node: Fetching daily returns for AARTIIND.NS from yfinance...
+2026-07-04 19:45:59,392 [INFO] (agent_workflow.py:1302) - harvester_node: Loaded 249 historical daily returns.
+2026-07-04 19:45:59,592 [INFO] (agent_workflow.py:1312) - harvester_node: Calculated Beta against Nifty 50: 1.5613
+2026-07-04 19:45:59,599 [INFO] (agent_workflow.py:1325) - narrative_node: Executing credit ratings & announcement review for: AARTIIND
+2026-07-04 19:45:59,609 [INFO] (agent_workflow.py:1359) - narrative_node: Completed. AD-CoT Analyst WACC penalty alpha: 150 bps
+2026-07-04 19:45:59,611 [INFO] (agent_workflow.py:1415) - macro_node: Checking commodity and forecaster macro stress signals for: AARTIIND
+2026-07-04 19:46:00,424 [INFO] (agent_workflow.py:1504) - macro_node: Completed. Shock flag: True, WACC macro overlay penalty: 50 bps, Consensus price target: INR 526.09
+2026-07-04 19:46:00,430 [INFO] (agent_workflow.py:1694) - calculator_node: Starting manufacturing calculations for symbol: AARTIIND
+2026-07-04 19:46:00,436 [WARNING] (agent_workflow.py:2114) - calculator_node: [OPTIMIZATION DIAGNOSTIC TRACE] Gap threshold exceeded (74.61% > 35.0%). Consensus Target: INR 526.09 | Intrinsic Value: INR 133.58. Key Sensitivities: WACC/Discount Rate is 13.50%, perpetuity growth rate (g) is 3.93%, Beta is 1.56, Borrowings debt value is INR 49,660,000,000.00.
+2026-07-04 19:46:00,511 [INFO] (agent_workflow.py:130) - Cache WRITE for key 'company:AARTIIND:appraisal'
+2026-07-04 19:46:00,519 [INFO] (agent_workflow.py:2255) - calculator_node: Completed. Intrinsic Share Value: INR 133.58 (Consensus Gap: 74.61%). Solvency Zone: Safe Zone. VaR 95%: 11.28%
+2026-07-04 19:47:32,870 [INFO] (app.py:39) - app: Both GOOGLE_API_KEY and GEMINI_API_KEY were set. Cleared GOOGLE_API_KEY to prioritize GEMINI_API_KEY.
+2026-07-04 19:47:35,896 [INFO] (agent_workflow.py:946) - supervisor_node: Initiating sector profiling & cache lookup for symbol: ABB
+2026-07-04 19:47:37,441 [INFO] (agent_workflow.py:108) - Cache HIT for key 'company:ABB:appraisal' (age: 0.78 hours)
+2026-07-04 19:47:37,447 [INFO] (agent_workflow.py:974) - Supervisor: Found cached appraisal for ABB. Short-circuiting directly to calculator_node.
+2026-07-04 19:47:37,454 [INFO] (agent_workflow.py:1669) - calculator_node: Restoring cached appraisal calculations.
+2026-07-04 19:47:46,982 [INFO] (agent_workflow.py:946) - supervisor_node: Initiating sector profiling & cache lookup for symbol: AMBUJACEM
+2026-07-04 19:47:50,088 [INFO] (agent_workflow.py:113) - Cache MISS for key 'company:AMBUJACEM:appraisal'
+2026-07-04 19:47:50,091 [INFO] (agent_workflow.py:108) - Cache HIT for key 'macro:india_10y_gsec' (age: 0.83 hours)
+2026-07-04 19:47:50,091 [INFO] (agent_workflow.py:257) - Using cached 10Y G-Sec yield.
+2026-07-04 19:47:50,107 [INFO] (agent_workflow.py:108) - Cache HIT for key 'macro:india_erp' (age: 0.83 hours)
+2026-07-04 19:47:50,107 [INFO] (agent_workflow.py:294) - Using cached baseline Equity Risk Premium.
+2026-07-04 19:47:50,107 [INFO] (agent_workflow.py:108) - Cache HIT for key 'macro:brent_crude_30d_shift' (age: 0.83 hours)
+2026-07-04 19:47:50,107 [INFO] (agent_workflow.py:247) - Using cached Brent Crude 30-day shift.
+2026-07-04 19:47:50,107 [INFO] (agent_workflow.py:993) - supervisor_node: Harvesting raw Screener elements for guardrail sector check...
+2026-07-04 19:47:50,107 [INFO] (agent_workflow.py:515) - fetch_screener_data: Initializing Screener harvesting for symbol: AMBUJACEM (sessionid: None)
+2026-07-04 19:47:50,107 [INFO] (agent_workflow.py:528) - fetch_screener_data: Requesting consolidated page: https://www.screener.in/company/AMBUJACEM/consolidated/
+2026-07-04 19:47:50,657 [INFO] (agent_workflow.py:547) - fetch_screener_data: Successfully fetched page (length=219679). Parsing HTML...
+2026-07-04 19:47:50,874 [INFO] (agent_workflow.py:792) - fetch_screener_data: peers_table found=False, peers parsed=0
+2026-07-04 19:47:56,675 [WARNING] (agent_workflow.py:875) - google_search: Google Search query failed: HTTPSConnectionPool(host='www.google.com', port=443): Read timed out. (read timeout=5). Trying DuckDuckGo fallback.
+2026-07-04 19:47:57,228 [INFO] (agent_workflow.py:1027) - supervisor_node: Guardrail check metadata text:  Mock Response Construction Materials Cement & Cement Products Ambuja Cements Ltd
+2026-07-04 19:47:57,228 [INFO] (agent_workflow.py:1067) - Programmatic Routing Filter hit: Hardcoding 'manufacturing' route and skipping classification agent.
+2026-07-04 19:47:57,228 [INFO] (agent_workflow.py:1130) - supervisor_node: Completed. Sector Type: manufacturing, Route: manufacturing, Years Horizon: 10, perpetuity_growth_rate: 0.0393
+2026-07-04 19:47:57,228 [INFO] (agent_workflow.py:1145) - harvester_node: Harvesting financials for symbol: AMBUJACEM (Type: manufacturing)
+2026-07-04 19:47:57,235 [INFO] (agent_workflow.py:1283) - harvester_node: Ingested statements for: AMBUJACEM. Normalised Crores to absolute INR.
+2026-07-04 19:47:57,235 [INFO] (agent_workflow.py:1289) - harvester_node: Fetching daily returns for AMBUJACEM.NS from yfinance...
+2026-07-04 19:47:57,778 [INFO] (agent_workflow.py:1302) - harvester_node: Loaded 249 historical daily returns.
+2026-07-04 19:47:57,984 [INFO] (agent_workflow.py:1312) - harvester_node: Calculated Beta against Nifty 50: 1.5392
+2026-07-04 19:47:57,988 [INFO] (agent_workflow.py:1325) - narrative_node: Executing credit ratings & announcement review for: AMBUJACEM
+2026-07-04 19:47:58,027 [INFO] (agent_workflow.py:1359) - narrative_node: Completed. AD-CoT Analyst WACC penalty alpha: 150 bps
+2026-07-04 19:47:58,035 [INFO] (agent_workflow.py:1415) - macro_node: Checking commodity and forecaster macro stress signals for: AMBUJACEM
+2026-07-04 19:47:58,493 [INFO] (agent_workflow.py:1504) - macro_node: Completed. Shock flag: True, WACC macro overlay penalty: 50 bps, Consensus price target: INR 508.07
+2026-07-04 19:47:58,493 [INFO] (agent_workflow.py:1694) - calculator_node: Starting manufacturing calculations for symbol: AMBUJACEM
+2026-07-04 19:47:58,509 [WARNING] (agent_workflow.py:2114) - calculator_node: [OPTIMIZATION DIAGNOSTIC TRACE] Gap threshold exceeded (95.64% > 35.0%). Consensus Target: INR 508.07 | Intrinsic Value: INR 22.15. Key Sensitivities: WACC/Discount Rate is 17.45%, perpetuity growth rate (g) is 3.93%, Beta is 1.54, Borrowings debt value is INR 8,660,000,000.00.
+2026-07-04 19:47:58,584 [INFO] (agent_workflow.py:130) - Cache WRITE for key 'company:AMBUJACEM:appraisal'
+2026-07-04 19:47:58,591 [INFO] (agent_workflow.py:2255) - calculator_node: Completed. Intrinsic Share Value: INR 22.15 (Consensus Gap: 95.64%). Solvency Zone: Safe Zone. VaR 95%: 9.45%
+2026-07-04 19:50:21,147 [INFO] (app.py:39) - app: Both GOOGLE_API_KEY and GEMINI_API_KEY were set. Cleared GOOGLE_API_KEY to prioritize GEMINI_API_KEY.
+2026-07-04 19:50:29,566 [INFO] (agent_workflow.py:946) - supervisor_node: Initiating sector profiling & cache lookup for symbol: AMBUJACEM
+2026-07-04 19:50:30,713 [INFO] (agent_workflow.py:108) - Cache HIT for key 'company:AMBUJACEM:appraisal' (age: 0.04 hours)
+2026-07-04 19:50:30,717 [INFO] (agent_workflow.py:974) - Supervisor: Found cached appraisal for AMBUJACEM. Short-circuiting directly to calculator_node.
+2026-07-04 19:50:30,721 [INFO] (agent_workflow.py:1669) - calculator_node: Restoring cached appraisal calculations.
+2026-07-04 19:51:39,631 [INFO] (agent_workflow.py:70) - clean_environment_api_keys: Both GOOGLE_API_KEY and GEMINI_API_KEY were set. Cleared GOOGLE_API_KEY to prioritize GEMINI_API_KEY.
+2026-07-04 19:51:39,736 [INFO] (app.py:39) - app: Both GOOGLE_API_KEY and GEMINI_API_KEY were set. Cleared GOOGLE_API_KEY to prioritize GEMINI_API_KEY.
+2026-07-04 19:51:40,503 [INFO] (agent_workflow.py:178) - fetch_gsec_yield_with_search: Running search query: India 10-Year Government Bond Yield live price moneycontrol
+2026-07-04 19:51:42,387 [INFO] (agent_workflow.py:183) - fetch_gsec_yield_with_search: Extracted yield from search snippet: 0.0712
+2026-07-04 19:51:42,401 [INFO] (agent_workflow.py:108) - Cache HIT for key 'macro:india_erp' (age: 0.89 hours)
+2026-07-04 19:51:42,403 [INFO] (agent_workflow.py:294) - Using cached baseline Equity Risk Premium.
+2026-07-04 19:51:48,797 [INFO] (agent_workflow.py:946) - supervisor_node: Initiating sector profiling & cache lookup for symbol: AMBUJACEM
+2026-07-04 19:51:49,663 [INFO] (agent_workflow.py:108) - Cache HIT for key 'company:AMBUJACEM:appraisal' (age: 0.06 hours)
+2026-07-04 19:51:49,672 [INFO] (agent_workflow.py:974) - Supervisor: Found cached appraisal for AMBUJACEM. Short-circuiting directly to calculator_node.
+2026-07-04 19:51:49,678 [INFO] (agent_workflow.py:1667) - calculator_node: Restoring cached appraisal calculations.
+2026-07-04 19:52:10,625 [INFO] (agent_workflow.py:946) - supervisor_node: Initiating sector profiling & cache lookup for symbol: ASIANPAINT
+2026-07-04 19:52:11,520 [INFO] (agent_workflow.py:113) - Cache MISS for key 'company:ASIANPAINT:appraisal'
+2026-07-04 19:52:11,546 [INFO] (agent_workflow.py:108) - Cache HIT for key 'macro:india_10y_gsec' (age: 0.90 hours)
+2026-07-04 19:52:11,550 [INFO] (agent_workflow.py:257) - Using cached 10Y G-Sec yield.
+2026-07-04 19:52:11,562 [INFO] (agent_workflow.py:108) - Cache HIT for key 'macro:india_erp' (age: 0.90 hours)
+2026-07-04 19:52:11,572 [INFO] (agent_workflow.py:294) - Using cached baseline Equity Risk Premium.
+2026-07-04 19:52:11,578 [INFO] (agent_workflow.py:108) - Cache HIT for key 'macro:brent_crude_30d_shift' (age: 0.90 hours)
+2026-07-04 19:52:11,594 [INFO] (agent_workflow.py:247) - Using cached Brent Crude 30-day shift.
+2026-07-04 19:52:11,596 [INFO] (agent_workflow.py:993) - supervisor_node: Harvesting raw Screener elements for guardrail sector check...
+2026-07-04 19:52:11,599 [INFO] (agent_workflow.py:515) - fetch_screener_data: Initializing Screener harvesting for symbol: ASIANPAINT (sessionid: None)
+2026-07-04 19:52:11,599 [INFO] (agent_workflow.py:528) - fetch_screener_data: Requesting consolidated page: https://www.screener.in/company/ASIANPAINT/consolidated/
+2026-07-04 19:52:12,134 [INFO] (agent_workflow.py:547) - fetch_screener_data: Successfully fetched page (length=228657). Parsing HTML...
+2026-07-04 19:52:12,327 [INFO] (agent_workflow.py:792) - fetch_screener_data: peers_table found=False, peers parsed=0
+2026-07-04 19:52:14,606 [INFO] (agent_workflow.py:1027) - supervisor_node: Guardrail check metadata text:  Mock Response Consumer Durables Paints Asian Paints Ltd
+2026-07-04 19:52:14,612 [INFO] (agent_workflow.py:1081) - Calling supervisor_agent for sector classification...
+2026-07-04 19:52:14,646 [INFO] (agent_workflow.py:1084) - supervisor_agent output: heavy industry / manufacturing / cyclical (asset-heavy)
+2026-07-04 19:52:14,647 [INFO] (agent_workflow.py:1130) - supervisor_node: Completed. Sector Type: manufacturing, Route: manufacturing, Years Horizon: 10, perpetuity_growth_rate: 0.0393
+2026-07-04 19:52:14,647 [INFO] (agent_workflow.py:1145) - harvester_node: Harvesting financials for symbol: ASIANPAINT (Type: manufacturing)
+2026-07-04 19:52:14,655 [INFO] (agent_workflow.py:1283) - harvester_node: Ingested statements for: ASIANPAINT. Normalised Crores to absolute INR.
+2026-07-04 19:52:14,806 [INFO] (agent_workflow.py:1289) - harvester_node: Fetching daily returns for ASIANPAINT.NS from yfinance...
+2026-07-04 19:52:15,882 [INFO] (agent_workflow.py:1302) - harvester_node: Loaded 249 historical daily returns.
+2026-07-04 19:52:16,046 [INFO] (agent_workflow.py:1312) - harvester_node: Calculated Beta against Nifty 50: 0.9697
+2026-07-04 19:52:16,046 [INFO] (agent_workflow.py:1325) - narrative_node: Executing credit ratings & announcement review for: ASIANPAINT
+2026-07-04 19:52:16,056 [INFO] (agent_workflow.py:1359) - narrative_node: Completed. AD-CoT Analyst WACC penalty alpha: 150 bps
+2026-07-04 19:52:16,060 [INFO] (agent_workflow.py:1415) - macro_node: Checking commodity and forecaster macro stress signals for: ASIANPAINT
+2026-07-04 19:52:16,432 [INFO] (agent_workflow.py:1504) - macro_node: Completed. Shock flag: True, WACC macro overlay penalty: 50 bps, Consensus price target: INR 2848.14
+2026-07-04 19:52:16,432 [INFO] (agent_workflow.py:1690) - calculator_node: Starting manufacturing calculations for symbol: ASIANPAINT
+2026-07-04 19:52:16,448 [WARNING] (agent_workflow.py:2110) - calculator_node: [OPTIMIZATION DIAGNOSTIC TRACE] Gap threshold exceeded (83.93% > 35.0%). Consensus Target: INR 2848.14 | Intrinsic Value: INR 457.71. Key Sensitivities: WACC/Discount Rate is 13.50%, perpetuity growth rate (g) is 3.93%, Beta is 0.97, Borrowings debt value is INR 39,290,000,000.00.
+2026-07-04 19:52:16,494 [INFO] (agent_workflow.py:130) - Cache WRITE for key 'company:ASIANPAINT:appraisal'
+2026-07-04 19:52:16,502 [INFO] (agent_workflow.py:2251) - calculator_node: Completed. Intrinsic Share Value: INR 457.71 (Consensus Gap: 83.93%). Solvency Zone: Safe Zone. VaR 95%: 7.00%
+2026-07-04 19:54:21,069 [INFO] (app.py:39) - app: Both GOOGLE_API_KEY and GEMINI_API_KEY were set. Cleared GOOGLE_API_KEY to prioritize GEMINI_API_KEY.
+2026-07-04 19:54:31,281 [INFO] (agent_workflow.py:946) - supervisor_node: Initiating sector profiling & cache lookup for symbol: ADANIPORTS
+2026-07-04 19:54:32,971 [INFO] (agent_workflow.py:113) - Cache MISS for key 'company:ADANIPORTS:appraisal'
+2026-07-04 19:54:32,996 [INFO] (agent_workflow.py:108) - Cache HIT for key 'macro:india_10y_gsec' (age: 0.94 hours)
+2026-07-04 19:54:32,996 [INFO] (agent_workflow.py:257) - Using cached 10Y G-Sec yield.
+2026-07-04 19:54:33,012 [INFO] (agent_workflow.py:108) - Cache HIT for key 'macro:india_erp' (age: 0.94 hours)
+2026-07-04 19:54:33,012 [INFO] (agent_workflow.py:294) - Using cached baseline Equity Risk Premium.
+2026-07-04 19:54:33,030 [INFO] (agent_workflow.py:108) - Cache HIT for key 'macro:brent_crude_30d_shift' (age: 0.94 hours)
+2026-07-04 19:54:33,030 [INFO] (agent_workflow.py:247) - Using cached Brent Crude 30-day shift.
+2026-07-04 19:54:33,030 [INFO] (agent_workflow.py:993) - supervisor_node: Harvesting raw Screener elements for guardrail sector check...
+2026-07-04 19:54:33,030 [INFO] (agent_workflow.py:515) - fetch_screener_data: Initializing Screener harvesting for symbol: ADANIPORTS (sessionid: None)
+2026-07-04 19:54:33,030 [INFO] (agent_workflow.py:528) - fetch_screener_data: Requesting consolidated page: https://www.screener.in/company/ADANIPORTS/consolidated/
+2026-07-04 19:54:33,541 [INFO] (agent_workflow.py:547) - fetch_screener_data: Successfully fetched page (length=230002). Parsing HTML...
+2026-07-04 19:54:33,762 [INFO] (agent_workflow.py:792) - fetch_screener_data: peers_table found=False, peers parsed=0
+2026-07-04 19:54:35,980 [INFO] (agent_workflow.py:1027) - supervisor_node: Guardrail check metadata text:  Mock Response Services Port & Port services Adani Ports & Special Economic Zone Ltd
+2026-07-04 19:54:35,980 [INFO] (agent_workflow.py:1081) - Calling supervisor_agent for sector classification...
+2026-07-04 19:54:36,013 [INFO] (agent_workflow.py:1084) - supervisor_agent output: heavy industry / manufacturing / cyclical (asset-heavy)
+2026-07-04 19:54:36,013 [INFO] (agent_workflow.py:1130) - supervisor_node: Completed. Sector Type: manufacturing, Route: manufacturing, Years Horizon: 10, perpetuity_growth_rate: 0.0393
+2026-07-04 19:54:36,019 [INFO] (agent_workflow.py:1145) - harvester_node: Harvesting financials for symbol: ADANIPORTS (Type: manufacturing)
+2026-07-04 19:54:36,021 [INFO] (agent_workflow.py:1283) - harvester_node: Ingested statements for: ADANIPORTS. Normalised Crores to absolute INR.
+2026-07-04 19:54:36,021 [INFO] (agent_workflow.py:1289) - harvester_node: Fetching daily returns for ADANIPORTS.NS from yfinance...
+2026-07-04 19:54:36,559 [INFO] (agent_workflow.py:1302) - harvester_node: Loaded 249 historical daily returns.
+2026-07-04 19:54:36,779 [INFO] (agent_workflow.py:1312) - harvester_node: Calculated Beta against Nifty 50: 1.4606
+2026-07-04 19:54:36,782 [INFO] (agent_workflow.py:1325) - narrative_node: Executing credit ratings & announcement review for: ADANIPORTS
+2026-07-04 19:54:36,798 [INFO] (agent_workflow.py:1359) - narrative_node: Completed. AD-CoT Analyst WACC penalty alpha: 150 bps
+2026-07-04 19:54:36,800 [INFO] (agent_workflow.py:1415) - macro_node: Checking commodity and forecaster macro stress signals for: ADANIPORTS
+2026-07-04 19:54:38,395 [INFO] (agent_workflow.py:1504) - macro_node: Completed. Shock flag: True, WACC macro overlay penalty: 50 bps, Consensus price target: INR 1970.08
+2026-07-04 19:54:38,395 [INFO] (agent_workflow.py:1690) - calculator_node: Starting manufacturing calculations for symbol: ADANIPORTS
+2026-07-04 19:54:38,395 [WARNING] (agent_workflow.py:2110) - calculator_node: [OPTIMIZATION DIAGNOSTIC TRACE] Gap threshold exceeded (95.24% > 35.0%). Consensus Target: INR 1970.08 | Intrinsic Value: INR 93.70. Key Sensitivities: WACC/Discount Rate is 14.07%, perpetuity growth rate (g) is 3.93%, Beta is 1.46, Borrowings debt value is INR 635,660,000,000.00.
+2026-07-04 19:54:38,483 [INFO] (agent_workflow.py:130) - Cache WRITE for key 'company:ADANIPORTS:appraisal'
+2026-07-04 19:54:38,491 [INFO] (agent_workflow.py:2251) - calculator_node: Completed. Intrinsic Share Value: INR 93.70 (Consensus Gap: 95.24%). Solvency Zone: Safe Zone. VaR 95%: 7.44%
+2026-07-04 19:54:59,149 [INFO] (agent_workflow.py:946) - supervisor_node: Initiating sector profiling & cache lookup for symbol: BANKBARODA
+2026-07-04 19:54:59,997 [INFO] (agent_workflow.py:113) - Cache MISS for key 'company:BANKBARODA:appraisal'
+2026-07-04 19:55:00,022 [INFO] (agent_workflow.py:108) - Cache HIT for key 'macro:india_10y_gsec' (age: 0.95 hours)
+2026-07-04 19:55:00,026 [INFO] (agent_workflow.py:257) - Using cached 10Y G-Sec yield.
+2026-07-04 19:55:00,040 [INFO] (agent_workflow.py:108) - Cache HIT for key 'macro:india_erp' (age: 0.95 hours)
+2026-07-04 19:55:00,044 [INFO] (agent_workflow.py:294) - Using cached baseline Equity Risk Premium.
+2026-07-04 19:55:00,053 [INFO] (agent_workflow.py:108) - Cache HIT for key 'macro:brent_crude_30d_shift' (age: 0.95 hours)
+2026-07-04 19:55:00,053 [INFO] (agent_workflow.py:247) - Using cached Brent Crude 30-day shift.
+2026-07-04 19:55:00,053 [INFO] (agent_workflow.py:993) - supervisor_node: Harvesting raw Screener elements for guardrail sector check...
+2026-07-04 19:55:00,053 [INFO] (agent_workflow.py:515) - fetch_screener_data: Initializing Screener harvesting for symbol: BANKBARODA (sessionid: None)
+2026-07-04 19:55:00,053 [INFO] (agent_workflow.py:528) - fetch_screener_data: Requesting consolidated page: https://www.screener.in/company/BANKBARODA/consolidated/
+2026-07-04 19:55:00,564 [INFO] (agent_workflow.py:547) - fetch_screener_data: Successfully fetched page (length=222519). Parsing HTML...
+2026-07-04 19:55:00,849 [INFO] (agent_workflow.py:792) - fetch_screener_data: peers_table found=False, peers parsed=0
+2026-07-04 19:55:03,051 [INFO] (agent_workflow.py:1027) - supervisor_node: Guardrail check metadata text:  Financial Services Private Sector Bank HDFC Bank Ltd Financial Services Public Sector Bank Bank of Baroda
+2026-07-04 19:55:03,051 [INFO] (agent_workflow.py:1058) - Programmatic Routing Filter hit: Hardcoding 'bfsi' route and skipping classification agent.
+2026-07-04 19:55:03,051 [INFO] (agent_workflow.py:1130) - supervisor_node: Completed. Sector Type: bfsi, Route: bfsi, Years Horizon: 10, perpetuity_growth_rate: 0.0400
+2026-07-04 19:55:03,060 [INFO] (agent_workflow.py:1145) - harvester_node: Harvesting financials for symbol: BANKBARODA (Type: bfsi)
+2026-07-04 19:55:03,062 [INFO] (agent_workflow.py:1160) - harvester_node: Mapped 'Interest' as 'Interest Earned'
+2026-07-04 19:55:03,062 [INFO] (agent_workflow.py:1166) - harvester_node: Mapped 'Expenses' as 'Interest Expended'
+2026-07-04 19:55:03,065 [INFO] (agent_workflow.py:1175) - harvester_node: 'Provisions' row not found. Initialized with zeros.
+2026-07-04 19:55:03,065 [INFO] (agent_workflow.py:1188) - harvester_node: Calculated 'Net Interest Income (NII)' from interest earned and expended.
+2026-07-04 19:55:03,065 [INFO] (agent_workflow.py:1228) - harvester_node: BFSI ratios parsed - CAR: 15.00%, CASA: 40.00%, Gross NPA: 2.50%, Net NPA: 0.60%
+2026-07-04 19:55:03,067 [INFO] (agent_workflow.py:1283) - harvester_node: Ingested statements for: BANKBARODA. Normalised Crores to absolute INR.
+2026-07-04 19:55:03,067 [INFO] (agent_workflow.py:1289) - harvester_node: Fetching daily returns for BANKBARODA.NS from yfinance...
+2026-07-04 19:55:03,662 [INFO] (agent_workflow.py:1302) - harvester_node: Loaded 249 historical daily returns.
+2026-07-04 19:55:03,834 [INFO] (agent_workflow.py:1312) - harvester_node: Calculated Beta against Nifty 50: 1.3411
+2026-07-04 19:55:03,842 [INFO] (agent_workflow.py:1325) - narrative_node: Executing credit ratings & announcement review for: BANKBARODA
+2026-07-04 19:55:03,849 [INFO] (agent_workflow.py:1353) - narrative_node: CAR is 15.00% (>= 15%). Qualitative alpha Ke penalty capped at 75 bps.
+2026-07-04 19:55:03,849 [INFO] (agent_workflow.py:1359) - narrative_node: Completed. AD-CoT Analyst Cost of Equity (Ke) penalty alpha: 75 bps
+2026-07-04 19:55:03,858 [INFO] (agent_workflow.py:1415) - macro_node: Checking commodity and forecaster macro stress signals for: BANKBARODA
+2026-07-04 19:55:04,331 [INFO] (agent_workflow.py:1504) - macro_node: Completed. Shock flag: True, Cost of Equity (Ke) macro overlay penalty: 50 bps, Consensus price target: INR 310.61
+2026-07-04 19:55:04,331 [INFO] (agent_workflow.py:1690) - calculator_node: Starting bfsi calculations for symbol: BANKBARODA
+2026-07-04 19:55:04,331 [WARNING] (agent_workflow.py:2110) - calculator_node: [OPTIMIZATION DIAGNOSTIC TRACE] Gap threshold exceeded (50.67% > 35.0%). Consensus Target: INR 310.61 | Intrinsic Value: INR 468.00. Key Sensitivities: Cost of Equity (Ke) is 15.75%, perpetuity growth rate (g) is 4.00%, Beta is 1.34, Borrowings debt value is INR 0.00.
+2026-07-04 19:55:04,403 [INFO] (agent_workflow.py:130) - Cache WRITE for key 'company:BANKBARODA:appraisal'
+2026-07-04 19:55:04,413 [INFO] (agent_workflow.py:2251) - calculator_node: Completed. Intrinsic Share Value: INR 468.00 (Consensus Gap: 50.67%). Solvency Zone: Safe Zone. VaR 95%: 8.25%
+2026-07-04 19:56:15,972 [INFO] (app.py:39) - app: Both GOOGLE_API_KEY and GEMINI_API_KEY were set. Cleared GOOGLE_API_KEY to prioritize GEMINI_API_KEY.
+2026-07-04 19:56:23,181 [INFO] (agent_workflow.py:946) - supervisor_node: Initiating sector profiling & cache lookup for symbol: ABB
+2026-07-04 19:56:24,019 [INFO] (agent_workflow.py:108) - Cache HIT for key 'company:ABB:appraisal' (age: 0.92 hours)
+2026-07-04 19:56:24,028 [INFO] (agent_workflow.py:974) - Supervisor: Found cached appraisal for ABB. Short-circuiting directly to calculator_node.
+2026-07-04 19:56:24,031 [INFO] (agent_workflow.py:1667) - calculator_node: Restoring cached appraisal calculations.
+2026-07-04 19:56:59,082 [INFO] (app.py:39) - app: Both GOOGLE_API_KEY and GEMINI_API_KEY were set. Cleared GOOGLE_API_KEY to prioritize GEMINI_API_KEY.
+2026-07-04 19:57:12,142 [INFO] (agent_workflow.py:946) - supervisor_node: Initiating sector profiling & cache lookup for symbol: ABB
+2026-07-04 19:57:12,961 [INFO] (agent_workflow.py:108) - Cache HIT for key 'company:ABB:appraisal' (age: 0.94 hours)
+2026-07-04 19:57:12,966 [INFO] (agent_workflow.py:974) - Supervisor: Found cached appraisal for ABB. Short-circuiting directly to calculator_node.
+2026-07-04 19:57:12,970 [INFO] (agent_workflow.py:1667) - calculator_node: Restoring cached appraisal calculations.
+2026-07-04 19:58:53,061 [INFO] (app.py:39) - app: Both GOOGLE_API_KEY and GEMINI_API_KEY were set. Cleared GOOGLE_API_KEY to prioritize GEMINI_API_KEY.
+2026-07-04 19:58:55,964 [INFO] (agent_workflow.py:946) - supervisor_node: Initiating sector profiling & cache lookup for symbol: ABB
+2026-07-04 19:58:58,927 [INFO] (agent_workflow.py:108) - Cache HIT for key 'company:ABB:appraisal' (age: 0.97 hours)
+2026-07-04 19:58:58,933 [INFO] (agent_workflow.py:974) - Supervisor: Found cached appraisal for ABB. Short-circuiting directly to calculator_node.
+2026-07-04 19:58:58,936 [INFO] (agent_workflow.py:1667) - calculator_node: Restoring cached appraisal calculations.
+2026-07-04 20:00:20,963 [INFO] (app.py:39) - app: Both GOOGLE_API_KEY and GEMINI_API_KEY were set. Cleared GOOGLE_API_KEY to prioritize GEMINI_API_KEY.
+2026-07-04 20:00:24,125 [INFO] (agent_workflow.py:946) - supervisor_node: Initiating sector profiling & cache lookup for symbol: ABB
+2026-07-04 20:00:24,926 [INFO] (agent_workflow.py:108) - Cache HIT for key 'company:ABB:appraisal' (age: 0.99 hours)
+2026-07-04 20:00:24,930 [INFO] (agent_workflow.py:974) - Supervisor: Found cached appraisal for ABB. Short-circuiting directly to calculator_node.
+2026-07-04 20:00:24,932 [INFO] (agent_workflow.py:1667) - calculator_node: Restoring cached appraisal calculations.
+2026-07-04 20:02:56,333 [ERROR] (base_events.py:1785) - Exception in callback _ProactorBasePipeTransport._call_connection_lost(None)
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost(None)>
+Traceback (most recent call last):
+  File "C:\Users\Prateek Srivastava\AppData\Local\Programs\Python\Python311\Lib\asyncio\events.py", line 84, in _run
+    self._context.run(self._callback, *self._args)
+  File "C:\Users\Prateek Srivastava\AppData\Local\Programs\Python\Python311\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+2026-07-04 20:02:57,177 [INFO] (app.py:39) - app: Both GOOGLE_API_KEY and GEMINI_API_KEY were set. Cleared GOOGLE_API_KEY to prioritize GEMINI_API_KEY.
+2026-07-04 20:03:00,491 [INFO] (agent_workflow.py:946) - supervisor_node: Initiating sector profiling & cache lookup for symbol: ABB
+2026-07-04 20:03:01,375 [INFO] (agent_workflow.py:108) - Cache HIT for key 'company:ABB:appraisal' (age: 1.03 hours)
+2026-07-04 20:03:01,381 [INFO] (agent_workflow.py:974) - Supervisor: Found cached appraisal for ABB. Short-circuiting directly to calculator_node.
+2026-07-04 20:03:01,381 [INFO] (agent_workflow.py:1667) - calculator_node: Restoring cached appraisal calculations.
+2026-07-04 20:03:51,355 [INFO] (report_generator.py:799) - generate_pdf: Rendering Jinja2 template for symbol: ABB
+2026-07-04 20:03:51,444 [INFO] (report_generator.py:810) - generate_pdf: Launching Playwright headless Chromium...
+2026-07-04 20:04:05,704 [INFO] (report_generator.py:823) - generate_pdf: Compiling and saving print-ready PDF to: C:\Users\PRATEE~1\AppData\Local\Temp\tmps0ilgo5u\ABB_credit_dossier.pdf
+2026-07-04 20:04:07,440 [INFO] (report_generator.py:833) - generate_pdf: Print-ready credit dossier PDF compiled successfully at: C:\Users\PRATEE~1\AppData\Local\Temp\tmps0ilgo5u\ABB_credit_dossier.pdf
+2026-07-04 20:05:28,013 [INFO] (app.py:39) - app: Both GOOGLE_API_KEY and GEMINI_API_KEY were set. Cleared GOOGLE_API_KEY to prioritize GEMINI_API_KEY.
+2026-07-04 20:05:38,726 [INFO] (agent_workflow.py:946) - supervisor_node: Initiating sector profiling & cache lookup for symbol: BHARTIARTL
+2026-07-04 20:05:39,573 [INFO] (agent_workflow.py:113) - Cache MISS for key 'company:BHARTIARTL:appraisal'
+2026-07-04 20:05:39,598 [INFO] (agent_workflow.py:108) - Cache HIT for key 'macro:india_10y_gsec' (age: 1.13 hours)
+2026-07-04 20:05:39,609 [INFO] (agent_workflow.py:257) - Using cached 10Y G-Sec yield.
+2026-07-04 20:05:39,628 [INFO] (agent_workflow.py:108) - Cache HIT for key 'macro:india_erp' (age: 1.13 hours)
+2026-07-04 20:05:39,641 [INFO] (agent_workflow.py:294) - Using cached baseline Equity Risk Premium.
+2026-07-04 20:05:39,668 [INFO] (agent_workflow.py:108) - Cache HIT for key 'macro:brent_crude_30d_shift' (age: 1.13 hours)
+2026-07-04 20:05:39,671 [INFO] (agent_workflow.py:247) - Using cached Brent Crude 30-day shift.
+2026-07-04 20:05:39,671 [INFO] (agent_workflow.py:993) - supervisor_node: Harvesting raw Screener elements for guardrail sector check...
+2026-07-04 20:05:39,671 [INFO] (agent_workflow.py:515) - fetch_screener_data: Initializing Screener harvesting for symbol: BHARTIARTL (sessionid: None)
+2026-07-04 20:05:39,676 [INFO] (agent_workflow.py:528) - fetch_screener_data: Requesting consolidated page: https://www.screener.in/company/BHARTIARTL/consolidated/
+2026-07-04 20:05:40,300 [INFO] (agent_workflow.py:547) - fetch_screener_data: Successfully fetched page (length=219660). Parsing HTML...
+2026-07-04 20:05:40,489 [INFO] (agent_workflow.py:792) - fetch_screener_data: peers_table found=False, peers parsed=0
+2026-07-04 20:05:43,091 [INFO] (agent_workflow.py:1027) - supervisor_node: Guardrail check metadata text:  Mock Response Telecommunication Telecom - Cellular & Fixed line services Bharti Airtel Ltd
+2026-07-04 20:05:43,091 [INFO] (agent_workflow.py:1081) - Calling supervisor_agent for sector classification...
+2026-07-04 20:05:43,131 [INFO] (agent_workflow.py:1084) - supervisor_agent output: heavy industry / manufacturing / cyclical (asset-heavy)
+2026-07-04 20:05:43,133 [INFO] (agent_workflow.py:1130) - supervisor_node: Completed. Sector Type: manufacturing, Route: manufacturing, Years Horizon: 10, perpetuity_growth_rate: 0.0393
+2026-07-04 20:05:43,140 [INFO] (agent_workflow.py:1145) - harvester_node: Harvesting financials for symbol: BHARTIARTL (Type: manufacturing)
+2026-07-04 20:05:43,140 [INFO] (agent_workflow.py:1283) - harvester_node: Ingested statements for: BHARTIARTL. Normalised Crores to absolute INR.
+2026-07-04 20:05:43,140 [INFO] (agent_workflow.py:1289) - harvester_node: Fetching daily returns for BHARTIARTL.NS from yfinance...
+2026-07-04 20:05:43,786 [INFO] (agent_workflow.py:1302) - harvester_node: Loaded 249 historical daily returns.
+2026-07-04 20:05:44,119 [INFO] (agent_workflow.py:1312) - harvester_node: Calculated Beta against Nifty 50: 0.6818
+2026-07-04 20:05:44,119 [INFO] (agent_workflow.py:1325) - narrative_node: Executing credit ratings & announcement review for: BHARTIARTL
+2026-07-04 20:05:44,163 [INFO] (agent_workflow.py:1359) - narrative_node: Completed. AD-CoT Analyst WACC penalty alpha: 150 bps
+2026-07-04 20:05:44,174 [INFO] (agent_workflow.py:1415) - macro_node: Checking commodity and forecaster macro stress signals for: BHARTIARTL
+2026-07-04 20:05:44,869 [INFO] (agent_workflow.py:1504) - macro_node: Completed. Shock flag: True, WACC macro overlay penalty: 50 bps, Consensus price target: INR 2294.88
+2026-07-04 20:05:44,869 [INFO] (agent_workflow.py:1690) - calculator_node: Starting manufacturing calculations for symbol: BHARTIARTL
+2026-07-04 20:05:44,869 [WARNING] (agent_workflow.py:2110) - calculator_node: [OPTIMIZATION DIAGNOSTIC TRACE] Gap threshold exceeded (189.43% > 35.0%). Consensus Target: INR 2294.88 | Intrinsic Value: INR 6642.15. Key Sensitivities: WACC/Discount Rate is 10.37%, perpetuity growth rate (g) is 3.93%, Beta is 0.68, Borrowings debt value is INR 1,954,120,000,000.00.
+2026-07-04 20:05:44,956 [INFO] (agent_workflow.py:130) - Cache WRITE for key 'company:BHARTIARTL:appraisal'
+2026-07-04 20:05:44,968 [INFO] (agent_workflow.py:2251) - calculator_node: Completed. Intrinsic Share Value: INR 6642.15 (Consensus Gap: 189.43%). Solvency Zone: Safe Zone. VaR 95%: 6.35%
+2026-07-04 20:05:48,105 [INFO] (report_generator.py:799) - generate_pdf: Rendering Jinja2 template for symbol: BHARTIARTL
+2026-07-04 20:05:48,263 [INFO] (report_generator.py:810) - generate_pdf: Launching Playwright headless Chromium...
+2026-07-04 20:05:58,814 [INFO] (report_generator.py:823) - generate_pdf: Compiling and saving print-ready PDF to: C:\Users\PRATEE~1\AppData\Local\Temp\tmpef5465w6\BHARTIARTL_credit_dossier.pdf
+2026-07-04 20:06:00,621 [INFO] (report_generator.py:833) - generate_pdf: Print-ready credit dossier PDF compiled successfully at: C:\Users\PRATEE~1\AppData\Local\Temp\tmpef5465w6\BHARTIARTL_credit_dossier.pdf
